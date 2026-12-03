@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiLOG — Log In</title>
+  <link rel="stylesheet" href="login_page_styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <h1 class="site-brand">PiLOG</h1>
+  </header>
+
+  <main class="login-wrapper">
+
+  <main class="login-wrapper">
+    <section class="login-card" aria-label="Login panel">
+      <!-- Left panel: Teal background with passport/flight-log icon -->
+      <div class="card-left" aria-hidden="true">
+        <svg
+          class="brand-icon"
+          viewBox="0 0 180 220"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <!-- Outer book / passport outline -->
+          <path
+            d="M 24 14 H 144 Q 158 14 158 28 V 192 Q 158 206 144 206 H 24 Z"
+            stroke="#353535"
+            stroke-width="6.5"
+            stroke-linejoin="miter"
+          />
+          <!-- Book spine divider -->
+          <line
+            x1="45"
+            y1="14"
+            x2="45"
+            y2="206"
+            stroke="#353535"
+            stroke-width="6.5"
+          />
+          <!-- Outlined airplane emblem (angled up-right) -->
+          <g transform="translate(102, 54) rotate(32)">
+            <path
+              d="M 0 -23
+                 C 2.8 -23, 3.2 -16, 3.2 -8.5
+                 L 20 -0.5
+                 L 20 3.2
+                 L 3.2 -1
+                 L 2.8 11
+                 L 10.5 16
+                 L 10.5 19
+                 L 0 15.8
+                 L -10.5 19
+                 L -10.5 16
+                 L -2.8 11
+                 L -3.2 -1
+                 L -20 3.2
+                 L -20 -0.5
+                 L -3.2 -8.5
+                 C -3.2 -16, -2.8 -23, 0 -23 Z"
+              stroke="#353535"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+              fill="none"
+            />
+          </g>
+          <!-- Two horizontal bars below the plane -->
+          <line
+            x1="67"
+            y1="95"
+            x2="136"
+            y2="95"
+            stroke="#353535"
+            stroke-width="6"
+          />
+          <line
+            x1="82"
+            y1="125"
+            x2="121"
+            y2="125"
+            stroke="#353535"
+            stroke-width="6"
+          />
+        </svg>
+      </div>
+
+      <!-- Full-height vertical divider -->
+      <div class="card-divider" aria-hidden="true"></div>
+
+      <!-- Right panel: Light gray background with login form -->
+      <div class="card-right">
+        <form class="login-form" action="#" method="post">
+          <div class="field-group">
+            <label for="username">Username/Email</label>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              autocomplete="username"
+              required
+              pattern=".*\S.*"
+              placeholder="abc@gmail.com"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              autocomplete="current-password"
+              required
+              pattern=".*\S.*"
+              placeholder="You can do better than 1234"
+            />
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="login-btn">Take-off</button>
+            <a href="#signup" class="signup-link">Sign-up</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="animation-stage" aria-hidden="true">
+    <svg
+      class="flight-scene"
+      viewBox="0 0 1600 200"
+      preserveAspectRatio="xMinYMax meet"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <path
+          id="path-part-1"
+          d="M 90 114
+             C 260 80, 510 34, 740 38
+             C 970 42, 1130 148, 1300 164
+             C 1410 174, 1476 152, 1476 108
+             C 1476 78, 1454 62, 1422 62"
+        />
+
+        <path
+          id="path-part-2"
+          d="M 1422 62
+             C 1390 62, 1368 80, 1368 110
+             C 1368 152, 1416 172, 1490 172
+             L 2060 172"
+        />
+
+        <mask id="trail-mask-1" maskUnits="userSpaceOnUse" x="0" y="0" width="2150" height="220">
+          <path
+            d="M 90 114
+               C 260 80, 510 34, 740 38
+               C 970 42, 1130 148, 1300 164
+               C 1410 174, 1476 152, 1476 108
+               C 1476 78, 1454 62, 1422 62"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="6"
+            stroke-linecap="butt"
+            pathLength="1"
+            stroke-dasharray="1 1.2"
+            stroke-dashoffset="1"
+            opacity="0"
+          >
+            <set attributeName="opacity" to="1" begin="0.5s" fill="freeze" />
+            <animate
+              attributeName="stroke-dashoffset"
+              from="1"
+              to="0"
+              dur="4.3s"
+              begin="0.5s"
+              calcMode="spline"
+              keyTimes="0; 1"
+              keySplines="0.32 0.04 0.70 0.70"
+              fill="freeze"
+            />
+          </path>
+        </mask>
+
+        <mask id="trail-mask-2" maskUnits="userSpaceOnUse" x="0" y="0" width="2150" height="220">
+          <path
+            d="M 1422 62
+               C 1390 62, 1368 80, 1368 110
+               C 1368 152, 1416 172, 1490 172
+               L 2060 172"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="6"
+            stroke-linecap="butt"
+            pathLength="1"
+            stroke-dasharray="1 1.2"
+            stroke-dashoffset="1"
+            opacity="0"
+          >
+            <set attributeName="opacity" to="1" begin="4.8s" fill="freeze" />
+            <animate
+              attributeName="stroke-dashoffset"
+              from="1"
+              to="0"
+              dur="2.3s"
+              begin="4.8s"
+              calcMode="linear"
+              fill="freeze"
+            />
+          </path>
+        </mask>
+
+        <g id="rc-plane">
+          <ellipse cx="22.5" cy="0" rx="1.6" ry="7.5" fill="#9a9a9a" opacity="0.65">
+            <animate
+              attributeName="ry"
+              values="6.5; 8; 6.5"
+              dur="0.14s"
+              repeatCount="indefinite"
+            />
+          </ellipse>
+          <polygon points="-20,1 -11,1 -14,5 -21,4" fill="#8c8c8c" />
+          <polygon points="-20,0 -11,0 -15,-9 -21,-9" fill="#4a4a4a" />
+          <path
+            d="M -20 1
+               Q -4 -4 18 -2.2
+               Q 22.5 -1 22.5 0
+               Q 22.5 1.8 18 2.8
+               Q -2 4.5 -20 2 Z"
+            fill="#353535"
+          />
+          <path d="M -16 1.5 Q 2 3.4 18 2 L 18 0.5 Q 2 1.2 -16 1 Z" fill="#707070" />
+          <path d="M 1 -2.3 Q 7 -6.2 13 -2.2 Z" fill="#d9d9d9" stroke="#353535" stroke-width="0.7" />
+          <path d="M -6 0.2 L 7 -0.8 L 3 -10.5 L -3 -10.5 Z" fill="#a8a8a8" stroke="#353535" stroke-width="0.7" />
+          <path d="M 4.5 -0.8 L 7 -0.8 L 3 -10.5 L 1.2 -10.5 Z" fill="#555555" />
+          <path d="M 18 -2.1 Q 23.5 0 18 2.4 Z" fill="#1f1f1f" />
+        </g>
+      </defs>
+
+      <g id="flight-trail">
+        <use
+          href="#path-part-1"
+          fill="none"
+          stroke="#5a5a5a"
+          stroke-width="2"
+          stroke-dasharray="7 6"
+          stroke-linecap="round"
+          mask="url(#trail-mask-1)"
+        />
+        <use
+          href="#path-part-2"
+          fill="none"
+          stroke="#5a5a5a"
+          stroke-width="2"
+          stroke-dasharray="7 6"
+          stroke-linecap="round"
+          mask="url(#trail-mask-2)"
+        />
+        <animate
+          attributeName="opacity"
+          from="1"
+          to="0"
+          dur="2.8s"
+          begin="6.2s"
+          calcMode="spline"
+          keyTimes="0; 1"
+          keySplines="0.4 0 0.2 1"
+          fill="freeze"
+        />
+      </g>
+
+      <g id="launcher-person">
+        <ellipse cx="38" cy="191" rx="28" ry="4.5" fill="#d9d9d9" />
+
+        <path
+          d="M 38 125 Q 25 135 21 145"
+          fill="none"
+          stroke="#595959"
+          stroke-width="6.5"
+          stroke-linecap="round"
+        />
+
+        <rect x="11" y="139" width="12" height="9.5" rx="2" fill="#353535" transform="rotate(-12 17 144)" />
+        <line x1="14" y1="139" x2="9" y2="122" stroke="#666666" stroke-width="1.3" stroke-linecap="round" />
+        <circle cx="9" cy="122" r="1.4" fill="#353535" />
+
+        <path
+          d="M 35 151 L 26 172 L 22 187"
+          fill="none"
+          stroke="#525252"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M 18 187 L 31 187 Q 33 191 28 191 L 18 191 Z" fill="#2c2c2c" />
+
+        <path
+          d="M 42 151 L 50 171 L 52 187"
+          fill="none"
+          stroke="#353535"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+        <path d="M 48 187 L 62 187 Q 65 191 60 191 L 48 191 Z" fill="#1f1f1f" />
+
+        <path
+          d="M 34 116
+             Q 45 114 51 120
+             L 47 154
+             Q 38 156 31 153
+             Z"
+          fill="#6e6e6e"
+        />
+        <path d="M 36 116 L 48 118 L 44 124 Z" fill="#d9d9d9" />
+
+        <rect x="38" y="106" width="7" height="10" rx="3" fill="#b8b8b8" transform="rotate(6 41 111)" />
+        <circle cx="44" cy="98" r="10" fill="#c8c8c8" />
+        <path
+          d="M 34 98
+             C 33.5 88.5, 45 84.5, 52.5 89.5
+             C 54.5 91.5, 53.5 94.5, 50.5 94.5
+             C 47 92.5, 41 93.5, 39 98
+             C 38 101, 35.5 101.5, 34 98 Z"
+          fill="#353535"
+        />
+
+        <g id="launch-arm">
+          <path
+            d="M 45 123 L 65 126 L 85 119"
+            fill="none"
+            stroke="#444444"
+            stroke-width="6.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <line x1="78" y1="119" x2="79.5" y2="123.8" stroke="#d9d9d9" stroke-width="2" />
+          <path d="M 84 119 L 91 117.5" stroke="#b8b8b8" stroke-width="4.2" stroke-linecap="round" />
+
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="0 45 123; -4 45 123; 16 45 123"
+            keyTimes="0; 0.25; 1"
+            keySplines="0.4 0 0.6 1; 0.25 0.1 0.25 1"
+            calcMode="spline"
+            dur="1.7s"
+            begin="0.5s"
+            fill="freeze"
+          />
+        </g>
+      </g>
+
+      <g id="resting-plane" transform="translate(90, 114) rotate(-11.3)">
+        <use href="#rc-plane" />
+        <set attributeName="opacity" to="0" begin="0.5s" fill="freeze" />
+      </g>
+
+      <g id="flying-plane-1" opacity="0">
+        <use href="#rc-plane" />
+        <set attributeName="opacity" to="1" begin="0.5s" fill="freeze" />
+        <set attributeName="opacity" to="0" begin="4.8s" fill="freeze" />
+        <animateMotion
+          dur="4.3s"
+          begin="0.5s"
+          fill="freeze"
+          rotate="auto"
+          calcMode="spline"
+          keyPoints="0; 1"
+          keyTimes="0; 1"
+          keySplines="0.32 0.04 0.70 0.70"
+        >
+          <mpath href="#path-part-1" />
+        </animateMotion>
+      </g>
+
+      <g id="flying-plane-2" opacity="0">
+        <use href="#rc-plane" />
+        <set attributeName="opacity" to="1" begin="4.8s" fill="freeze" />
+        <set attributeName="opacity" to="0" begin="7.1s" fill="freeze" />
+        <animateMotion
+          dur="2.3s"
+          begin="4.8s"
+          fill="freeze"
+          rotate="auto"
+          calcMode="linear"
+          keyPoints="0; 1"
+          keyTimes="0; 1"
+        >
+          <mpath href="#path-part-2" />
+        </animateMotion>
+      </g>
+    </svg>
+  </div>
+</body>
+</html>
