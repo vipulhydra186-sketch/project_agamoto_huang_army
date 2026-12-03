@@ -41,20 +41,58 @@
           />
         </div>
 
-        <button type="button" class="profile-btn" aria-label="Pilot profile" title="Pilot Profile">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="profile-menu-wrap" id="profile-menu-wrap">
+          <button
+            type="button"
+            class="profile-btn"
+            id="profile-btn"
+            aria-label="Pilot profile menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="profile-dropdown"
+            title="Pilot Profile"
           >
-            <circle cx="12" cy="8.5" r="3.5" />
-            <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
+            </svg>
+          </button>
+
+          <nav class="profile-dropdown" id="profile-dropdown" role="menu" aria-label="Account menu">
+            <a href="settings.html?tab=profile" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20c1.4-3.6 4.1-5.5 7.5-5.5s6.1 1.9 7.5 5.5" />
+              </svg>
+              <span>Profile</span>
+            </a>
+
+            <a href="settings.html?tab=settings" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </a>
+
+            <a href="Login_Page.html" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Sign Out</span>
+            </a>
+          </nav>
+        </div>
       </div>
     </div>
   </header>
@@ -150,6 +188,7 @@
               <option value="flight">Flight</option>
               <option value="maintenance">Maintenance</option>
               <option value="issue">Flight Issue</option>
+              <option value="checklist">Checklist</option>
             </select>
             <input
               type="text"
@@ -157,6 +196,7 @@
               class="fmc-input"
               placeholder="dd/mm/yyyy"
               maxlength="10"
+              inputmode="numeric"
               aria-label="Entry date"
             />
             <input
@@ -164,8 +204,49 @@
               id="entry-duration"
               class="fmc-input"
               placeholder="Duration (HH:MM:SS)"
+              maxlength="8"
               aria-label="Flight duration"
             />
+          </div>
+
+          <div class="entry-extra-fields" id="entry-extra-fields">
+            <input
+              type="text"
+              id="entry-weather"
+              class="fmc-input"
+              placeholder="Weather conditions (e.g. Clear, 8kt NW)"
+              aria-label="Weather conditions"
+            />
+            <input
+              type="text"
+              id="entry-lessons"
+              class="fmc-input"
+              placeholder="Lessons learned..."
+              aria-label="Lessons learned"
+            />
+          </div>
+
+          <div class="entry-checklist-link-row" id="entry-checklist-link-row">
+            <label for="entry-linked-checklist" class="fmc-field-label">LINK CHECKLIST:</label>
+            <select id="entry-linked-checklist" class="fmc-input" aria-label="Link a pre-flight checklist">
+              <option value="">None</option>
+            </select>
+            <p class="fmc-inline-warning" id="entry-link-warning" hidden></p>
+          </div>
+
+          <div class="checklist-builder" id="checklist-builder" hidden>
+            <p class="fmc-field-label">CHECKLIST ITEMS:</p>
+            <div class="checklist-builder-list" id="checklist-builder-list"></div>
+            <div class="checklist-add-row">
+              <input
+                type="text"
+                id="new-checklist-item-input"
+                class="fmc-input"
+                placeholder="Add checklist item (e.g. Fail-safe verified)"
+                aria-label="New checklist item"
+              />
+              <button type="button" class="fmc-mini-btn secondary" id="add-checklist-item-btn">+ ITEM</button>
+            </div>
           </div>
 
           <div class="entry-photo-picker">
@@ -213,6 +294,19 @@
   </div>
 
   <script>
+    const LABEL_MAP = {
+      flight: "Flight",
+      maintenance: "Maintenance",
+      issue: "Flight Issue",
+      checklist: "Checklist"
+    };
+
+    const DEFAULT_CHECKLIST_ITEMS = [
+      { text: "Battery charged", checked: false },
+      { text: "Propellers checked", checked: false },
+      { text: "Controls tested", checked: false }
+    ];
+
     const flights = [
       {
         id: "skyhawk-trainer",
@@ -222,11 +316,63 @@
         hasPhoto: true,
         tags: ["PLANE 1", "Light"],
         logs: [
-          { type: "maintenance", label: "Maintenance", text: "Fixed Damaged Propeller", date: "14/11/2026", photos: [] },
-          { type: "flight", label: "Flight", text: "Flew for 24 mins — smooth trim pass", date: "14/11/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Fixed Rudder linkage", date: "10/11/2026", photos: [] },
-          { type: "issue", label: "Flight Issue", text: "Rudder felt unstable in crosswind", date: "08/11/2026", photos: [] },
-          { type: "flight", label: "Flight", text: "Range check and maiden circuit complete", date: "01/11/2026", photos: [] }
+          {
+            id: "log-101",
+            type: "flight",
+            label: "Flight",
+            text: "Flew for 24 mins — smooth trim pass",
+            date: "14/11/2026",
+            weather: "Clear, 6kt NW breeze, 22°C",
+            lessons: "Slightly shallower flare holds centerline better",
+            linkedChecklistId: "chk-101",
+            photos: []
+          },
+          {
+            id: "chk-101",
+            type: "checklist",
+            label: "Checklist",
+            text: "Pre-Flight Check #1",
+            date: "14/11/2026",
+            items: [
+              { text: "Battery charged", checked: true },
+              { text: "Propellers checked", checked: true },
+              { text: "Controls tested", checked: false }
+            ],
+            photos: []
+          },
+          {
+            id: "log-102",
+            type: "maintenance",
+            label: "Maintenance",
+            text: "Fixed Damaged Propeller",
+            date: "14/11/2026",
+            weather: "",
+            lessons: "Inspect hub nut torque after grass landings",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-103",
+            type: "maintenance",
+            label: "Maintenance",
+            text: "Fixed Rudder linkage",
+            date: "10/11/2026",
+            weather: "",
+            lessons: "",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-104",
+            type: "issue",
+            label: "Flight Issue",
+            text: "Rudder felt unstable in crosswind",
+            date: "08/11/2026",
+            weather: "Gusty, 14kt crosswind",
+            lessons: "Add 15% rudder expo before windy flights",
+            linkedChecklistId: "",
+            photos: []
+          }
         ]
       },
       {
@@ -237,10 +383,52 @@
         hasPhoto: false,
         tags: ["PLANE 1", "Light"],
         logs: [
-          { type: "flight", label: "Flight", text: "Evening thermal glide — 18m 40s", date: "02/11/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Replaced 3S LiPo XT60 connector", date: "29/10/2026", photos: [] },
-          { type: "issue", label: "Flight Issue", text: "Slight nose-heavy pitch on launch", date: "26/10/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Balanced elevator control horn", date: "22/10/2026", photos: [] }
+          {
+            id: "log-201",
+            type: "flight",
+            label: "Flight",
+            text: "Evening thermal glide — 18m 40s",
+            date: "02/11/2026",
+            weather: "Partly cloudy, calm 3kt",
+            lessons: "Throttle cut at 150m gave longest glide window",
+            linkedChecklistId: "chk-201",
+            photos: []
+          },
+          {
+            id: "chk-201",
+            type: "checklist",
+            label: "Checklist",
+            text: "Evening Launch Checklist",
+            date: "02/11/2026",
+            items: [
+              { text: "Battery charged", checked: true },
+              { text: "Propellers checked", checked: true },
+              { text: "Controls tested", checked: true }
+            ],
+            photos: []
+          },
+          {
+            id: "log-202",
+            type: "maintenance",
+            label: "Maintenance",
+            text: "Replaced 3S LiPo XT60 connector",
+            date: "29/10/2026",
+            weather: "",
+            lessons: "",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-203",
+            type: "issue",
+            label: "Flight Issue",
+            text: "Slight nose-heavy pitch on launch",
+            date: "26/10/2026",
+            weather: "Overcast, 7kt headwind",
+            lessons: "Shift battery pack 1cm aft",
+            linkedChecklistId: "",
+            photos: []
+          }
         ]
       },
       {
@@ -251,10 +439,39 @@
         hasPhoto: true,
         tags: ["PLANE 2", "Electric"],
         logs: [
-          { type: "flight", label: "Flight", text: "Touch-and-go practice — 31m 05s", date: "24/10/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Tightened main landing gear struts", date: "20/10/2026", photos: [] },
-          { type: "flight", label: "Flight", text: "Calm wind cruise and slow-flight test", date: "17/10/2026", photos: [] },
-          { type: "issue", label: "Flight Issue", text: "Left aileron servo buzzed on full throw", date: "12/10/2026", photos: [] }
+          {
+            id: "log-301",
+            type: "flight",
+            label: "Flight",
+            text: "Touch-and-go practice — 31m 05s",
+            date: "24/10/2026",
+            weather: "Clear, 5kt headwind",
+            lessons: "Keep slight power through touchdown",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-302",
+            type: "maintenance",
+            label: "Maintenance",
+            text: "Tightened main landing gear struts",
+            date: "20/10/2026",
+            weather: "",
+            lessons: "",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-303",
+            type: "issue",
+            label: "Flight Issue",
+            text: "Left aileron servo buzzed on full throw",
+            date: "12/10/2026",
+            weather: "Warm, 4kt variable",
+            lessons: "Reduce endpoint limit to 90%",
+            linkedChecklistId: "",
+            photos: []
+          }
         ]
       },
       {
@@ -265,10 +482,39 @@
         hasPhoto: false,
         tags: ["PLANE 3", "Test"],
         logs: [
-          { type: "flight", label: "Flight", text: "High-speed pass and elevon mix check", date: "11/10/2026", photos: [] },
-          { type: "issue", label: "Flight Issue", text: "Motor ESC ran warm after sustained climb", date: "09/10/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Cut cooling intake scoop on canopy", date: "07/10/2026", photos: [] },
-          { type: "maintenance", label: "Maintenance", text: "Re-calibrated gyro stabilization gain", date: "03/10/2026", photos: [] }
+          {
+            id: "log-401",
+            type: "flight",
+            label: "Flight",
+            text: "High-speed pass and elevon mix check",
+            date: "11/10/2026",
+            weather: "Clear, 10kt steady",
+            lessons: "Dual rates at 70% felt crispest at speed",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-402",
+            type: "issue",
+            label: "Flight Issue",
+            text: "Motor ESC ran warm after sustained climb",
+            date: "09/10/2026",
+            weather: "Hot, 31°C, low wind",
+            lessons: "Limit full-throttle climbs to 15 seconds",
+            linkedChecklistId: "",
+            photos: []
+          },
+          {
+            id: "log-403",
+            type: "maintenance",
+            label: "Maintenance",
+            text: "Cut cooling intake scoop on canopy",
+            date: "07/10/2026",
+            weather: "",
+            lessons: "",
+            linkedChecklistId: "",
+            photos: []
+          }
         ]
       }
     ];
@@ -278,7 +524,10 @@
     let currentFlight = flights.find((f) => f.id === requestedId) || flights[0];
     let isEditingTags = false;
     let activeView = "logs";
+    let editingLogId = null;
     let pendingPhotos = [];
+    let draftChecklistItems = [];
+    let idCounter = 1;
 
     const navbar = document.getElementById("navbar");
     const searchInput = document.getElementById("search-input");
@@ -313,6 +562,16 @@
     const entryType = document.getElementById("entry-type");
     const entryDate = document.getElementById("entry-date");
     const entryDuration = document.getElementById("entry-duration");
+    const entryExtraFields = document.getElementById("entry-extra-fields");
+    const entryWeather = document.getElementById("entry-weather");
+    const entryLessons = document.getElementById("entry-lessons");
+    const entryChecklistLinkRow = document.getElementById("entry-checklist-link-row");
+    const entryLinkedChecklist = document.getElementById("entry-linked-checklist");
+    const entryLinkWarning = document.getElementById("entry-link-warning");
+    const checklistBuilder = document.getElementById("checklist-builder");
+    const checklistBuilderList = document.getElementById("checklist-builder-list");
+    const newChecklistItemInput = document.getElementById("new-checklist-item-input");
+    const addChecklistItemBtn = document.getElementById("add-checklist-item-btn");
     const entryPhotosInput = document.getElementById("entry-photos");
     const uploadStatus = document.getElementById("upload-status");
     const pendingPhotosPreview = document.getElementById("pending-photos-preview");
@@ -323,6 +582,26 @@
     const lightboxClose = document.getElementById("lightbox-close");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function nextId(prefix) {
+      idCounter += 1;
+      return `${prefix}-${Date.now()}-${idCounter}`;
+    }
+
+    function formatDateInput(inputEl) {
+      const digits = inputEl.value.replace(/\D/g, "").slice(0, 8);
+      let formatted = digits;
+
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+
+      if (inputEl.value !== formatted) {
+        inputEl.value = formatted;
+      }
+    }
 
     function toSeconds(hms) {
       const m = String(hms || "").match(/^(\d+):(\d{1,2}):(\d{1,2})$/);
@@ -336,6 +615,124 @@
       const secs = total % 60;
       const pad = (n) => String(n).padStart(2, "0");
       return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function getChecklists(flight) {
+      return flight.logs.filter((entry) => entry.type === "checklist");
+    }
+
+    function getChecklistById(flight, id) {
+      if (!id) return null;
+      return flight.logs.find((entry) => entry.type === "checklist" && entry.id === id) || null;
+    }
+
+    function getUntickedItems(checklist) {
+      if (!checklist || !Array.isArray(checklist.items)) return [];
+      return checklist.items.filter((item) => !item.checked);
+    }
+
+    function populateChecklistSelect(selectEl, selectedId = "") {
+      const checklists = getChecklists(currentFlight);
+      selectEl.innerHTML = "";
+
+      const noneOpt = document.createElement("option");
+      noneOpt.value = "";
+      noneOpt.textContent = checklists.length ? "None" : "No checklists available";
+      selectEl.appendChild(noneOpt);
+
+      checklists.forEach((chk) => {
+        const items = chk.items || [];
+        const tickedCount = items.filter((i) => i.checked).length;
+        const opt = document.createElement("option");
+        opt.value = chk.id;
+        opt.textContent = `${chk.text}${chk.date ? ` (${chk.date})` : ""} — ${tickedCount}/${items.length}`;
+        if (chk.id === selectedId) opt.selected = true;
+        selectEl.appendChild(opt);
+      });
+    }
+
+    function updateEntryFormLinkWarning() {
+      const linked = getChecklistById(currentFlight, entryLinkedChecklist.value);
+      if (!linked) {
+        entryLinkWarning.hidden = true;
+        return;
+      }
+
+      const unticked = getUntickedItems(linked);
+      if (unticked.length > 0) {
+        entryLinkWarning.textContent = `CAUTION: ${unticked.length} unticked item${unticked.length > 1 ? "s" : ""} on "${linked.text}" (${unticked.map((i) => i.text).join(", ")})`;
+        entryLinkWarning.hidden = false;
+      } else {
+        entryLinkWarning.hidden = true;
+      }
+    }
+
+    function syncEntryFormMode() {
+      const type = entryType.value;
+      const isChecklist = type === "checklist";
+      const isFlightLog = type === "flight" || type === "issue";
+
+      entryDuration.hidden = isChecklist;
+      entryExtraFields.hidden = isChecklist;
+      checklistBuilder.hidden = !isChecklist;
+      entryChecklistLinkRow.hidden = !isFlightLog;
+
+      entryNote.placeholder = isChecklist
+        ? "ENTER CHECKLIST TITLE (E.G. PRE-FLIGHT CHECK)..."
+        : "ENTER LOG DESCRIPTION...";
+
+      if (isFlightLog) {
+        populateChecklistSelect(entryLinkedChecklist, entryLinkedChecklist.value);
+        updateEntryFormLinkWarning();
+      } else {
+        entryLinkWarning.hidden = true;
+      }
+
+      if (isChecklist && draftChecklistItems.length === 0) {
+        draftChecklistItems = DEFAULT_CHECKLIST_ITEMS.map((item) => ({ ...item }));
+        renderChecklistBuilder();
+      }
+    }
+
+    function renderChecklistBuilder() {
+      checklistBuilderList.innerHTML = "";
+
+      draftChecklistItems.forEach((item, index) => {
+        const row = document.createElement("div");
+        row.className = "builder-check-row";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "fmc-checkbox";
+        checkbox.checked = item.checked;
+        checkbox.setAttribute("aria-label", item.text);
+        checkbox.addEventListener("change", () => {
+          draftChecklistItems[index].checked = checkbox.checked;
+        });
+
+        const textInput = document.createElement("input");
+        textInput.type = "text";
+        textInput.className = "fmc-input builder-item-input";
+        textInput.value = item.text;
+        textInput.addEventListener("input", () => {
+          draftChecklistItems[index].text = textInput.value;
+        });
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "builder-remove-btn";
+        removeBtn.textContent = "×";
+        removeBtn.setAttribute("aria-label", `Remove ${item.text}`);
+        removeBtn.addEventListener("click", () => {
+          draftChecklistItems.splice(index, 1);
+          renderChecklistBuilder();
+        });
+
+        row.appendChild(checkbox);
+        row.appendChild(textInput);
+        row.appendChild(removeBtn);
+        checklistBuilderList.appendChild(row);
+      });
     }
 
     function getAllFlightPhotos(flight) {
@@ -467,6 +864,276 @@
       });
     }
 
+    function createPencilIcon() {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "1.9");
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+      svg.setAttribute("aria-hidden", "true");
+
+      const path1 = document.createElementNS(svgNS, "path");
+      path1.setAttribute("d", "M12 20h9");
+      const path2 = document.createElementNS(svgNS, "path");
+      path2.setAttribute("d", "M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z");
+
+      svg.appendChild(path1);
+      svg.appendChild(path2);
+      return svg;
+    }
+
+    function createInlineEditor(entry) {
+      const form = document.createElement("form");
+      form.className = "log-inline-editor";
+
+      let editedItems = Array.isArray(entry.items)
+        ? entry.items.map((item) => ({ ...item }))
+        : DEFAULT_CHECKLIST_ITEMS.map((item) => ({ ...item }));
+
+      const topRow = document.createElement("div");
+      topRow.className = "inline-editor-grid";
+
+      const typeSelect = document.createElement("select");
+      typeSelect.className = "fmc-input";
+      typeSelect.setAttribute("aria-label", "Edit entry type");
+      Object.entries(LABEL_MAP).forEach(([value, label]) => {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = label;
+        if (entry.type === value) opt.selected = true;
+        typeSelect.appendChild(opt);
+      });
+
+      const dateInput = document.createElement("input");
+      dateInput.type = "text";
+      dateInput.className = "fmc-input";
+      dateInput.placeholder = "dd/mm/yyyy";
+      dateInput.maxLength = 10;
+      dateInput.inputMode = "numeric";
+      dateInput.value = entry.date || "";
+      dateInput.addEventListener("input", () => formatDateInput(dateInput));
+
+      const textInput = document.createElement("input");
+      textInput.type = "text";
+      textInput.className = "fmc-input";
+      textInput.placeholder = "Description / Title";
+      textInput.required = true;
+      textInput.value = entry.text || "";
+
+      topRow.appendChild(typeSelect);
+      topRow.appendChild(dateInput);
+      topRow.appendChild(textInput);
+      form.appendChild(topRow);
+
+      const detailsRow = document.createElement("div");
+      detailsRow.className = "inline-editor-extras";
+
+      const weatherInput = document.createElement("input");
+      weatherInput.type = "text";
+      weatherInput.className = "fmc-input";
+      weatherInput.placeholder = "Weather conditions...";
+      weatherInput.value = entry.weather || "";
+
+      const lessonsInput = document.createElement("input");
+      lessonsInput.type = "text";
+      lessonsInput.className = "fmc-input";
+      lessonsInput.placeholder = "Lessons learned...";
+      lessonsInput.value = entry.lessons || "";
+
+      detailsRow.appendChild(weatherInput);
+      detailsRow.appendChild(lessonsInput);
+      form.appendChild(detailsRow);
+
+      const linkRow = document.createElement("div");
+      linkRow.className = "inline-editor-link-row";
+
+      const linkLabel = document.createElement("span");
+      linkLabel.className = "fmc-field-label";
+      linkLabel.textContent = "LINK CHECKLIST:";
+
+      const linkSelect = document.createElement("select");
+      linkSelect.className = "fmc-input";
+      populateChecklistSelect(linkSelect, entry.linkedChecklistId || "");
+
+      linkRow.appendChild(linkLabel);
+      linkRow.appendChild(linkSelect);
+      form.appendChild(linkRow);
+
+      const itemsBox = document.createElement("div");
+      itemsBox.className = "checklist-builder";
+
+      const itemsHeader = document.createElement("p");
+      itemsHeader.className = "fmc-field-label";
+      itemsHeader.textContent = "CHECKLIST ITEMS:";
+
+      const itemsListEl = document.createElement("div");
+      itemsListEl.className = "checklist-builder-list";
+
+      const addItemRow = document.createElement("div");
+      addItemRow.className = "checklist-add-row";
+
+      const addItemInput = document.createElement("input");
+      addItemInput.type = "text";
+      addItemInput.className = "fmc-input";
+      addItemInput.placeholder = "Add checklist item...";
+
+      const addItemBtn = document.createElement("button");
+      addItemBtn.type = "button";
+      addItemBtn.className = "fmc-mini-btn secondary";
+      addItemBtn.textContent = "+ ITEM";
+
+      function renderEditedItems() {
+        itemsListEl.innerHTML = "";
+        editedItems.forEach((item, idx) => {
+          const row = document.createElement("div");
+          row.className = "builder-check-row";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.className = "fmc-checkbox";
+          cb.checked = item.checked;
+          cb.addEventListener("change", () => {
+            editedItems[idx].checked = cb.checked;
+          });
+
+          const ti = document.createElement("input");
+          ti.type = "text";
+          ti.className = "fmc-input builder-item-input";
+          ti.value = item.text;
+          ti.addEventListener("input", () => {
+            editedItems[idx].text = ti.value;
+          });
+
+          const rm = document.createElement("button");
+          rm.type = "button";
+          rm.className = "builder-remove-btn";
+          rm.textContent = "×";
+          rm.setAttribute("aria-label", `Remove ${item.text}`);
+          rm.addEventListener("click", () => {
+            editedItems.splice(idx, 1);
+            renderEditedItems();
+          });
+
+          row.appendChild(cb);
+          row.appendChild(ti);
+          row.appendChild(rm);
+          itemsListEl.appendChild(row);
+        });
+      }
+
+      addItemBtn.addEventListener("click", () => {
+        const val = addItemInput.value.trim();
+        if (!val) return;
+        editedItems.push({ text: val, checked: false });
+        addItemInput.value = "";
+        renderEditedItems();
+      });
+
+      addItemInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          addItemBtn.click();
+        }
+      });
+
+      addItemRow.appendChild(addItemInput);
+      addItemRow.appendChild(addItemBtn);
+      itemsBox.appendChild(itemsHeader);
+      itemsBox.appendChild(itemsListEl);
+      itemsBox.appendChild(addItemRow);
+      form.appendChild(itemsBox);
+
+      function syncEditorVisibility() {
+        const t = typeSelect.value;
+        const isChk = t === "checklist";
+        const isFlt = t === "flight" || t === "issue";
+        detailsRow.hidden = isChk;
+        linkRow.hidden = !isFlt;
+        itemsBox.hidden = !isChk;
+        if (isChk) renderEditedItems();
+      }
+
+      typeSelect.addEventListener("change", syncEditorVisibility);
+      syncEditorVisibility();
+
+      const actionsRow = document.createElement("div");
+      actionsRow.className = "inline-editor-actions";
+
+      const leftGroup = document.createElement("div");
+      leftGroup.className = "inline-editor-save-group";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "submit";
+      saveBtn.className = "fmc-mini-btn";
+      saveBtn.textContent = "SAVE";
+
+      const cancelBtn = document.createElement("button");
+      cancelBtn.type = "button";
+      cancelBtn.className = "fmc-mini-btn secondary";
+      cancelBtn.textContent = "CANCEL";
+      cancelBtn.addEventListener("click", () => {
+        editingLogId = null;
+        renderLogbook();
+      });
+
+      leftGroup.appendChild(saveBtn);
+      leftGroup.appendChild(cancelBtn);
+
+      const deleteBtn = document.createElement("button");
+      deleteBtn.type = "button";
+      deleteBtn.className = "fmc-mini-btn danger";
+      deleteBtn.textContent = "DELETE ENTRY";
+      deleteBtn.addEventListener("click", () => {
+        const deletedId = entry.id;
+        currentFlight.logs = currentFlight.logs.filter((l) => l.id !== deletedId);
+        currentFlight.logs.forEach((l) => {
+          if (l.linkedChecklistId === deletedId) {
+            l.linkedChecklistId = "";
+          }
+        });
+        editingLogId = null;
+        renderLogbook();
+      });
+
+      actionsRow.appendChild(leftGroup);
+      actionsRow.appendChild(deleteBtn);
+      form.appendChild(actionsRow);
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const updatedText = textInput.value.trim();
+        if (!updatedText) return;
+
+        const newType = typeSelect.value;
+        entry.type = newType;
+        entry.label = LABEL_MAP[newType] || "Flight";
+        entry.text = updatedText;
+        entry.date = dateInput.value.trim();
+
+        if (newType === "checklist") {
+          entry.items = editedItems
+            .map((i) => ({ text: i.text.trim(), checked: Boolean(i.checked) }))
+            .filter((i) => i.text.length > 0);
+          entry.weather = "";
+          entry.lessons = "";
+          entry.linkedChecklistId = "";
+        } else {
+          entry.weather = weatherInput.value.trim();
+          entry.lessons = lessonsInput.value.trim();
+          entry.linkedChecklistId = newType === "flight" || newType === "issue" ? linkSelect.value : "";
+          delete entry.items;
+        }
+
+        editingLogId = null;
+        renderLogbook();
+      });
+
+      return form;
+    }
+
     function renderLogbook() {
       document.title = `PiLOG — ${currentFlight.name}`;
       fmcAircraftName.textContent = currentFlight.name;
@@ -479,7 +1146,8 @@
       fmcLogList.innerHTML = "";
       currentFlight.logs.forEach((entry) => {
         const li = document.createElement("li");
-        li.className = "fmc-log-item";
+        const isEditing = editingLogId === entry.id;
+        li.className = isEditing ? "fmc-log-item is-editing" : "fmc-log-item";
 
         const dot = document.createElement("span");
         dot.className = `log-dot dot-${entry.type}`;
@@ -496,14 +1164,136 @@
         mainText.textContent = `${entry.label} - ${entry.text}`;
         textWrap.appendChild(mainText);
 
+        const metaRight = document.createElement("div");
+        metaRight.className = "log-meta-right";
+
         if (entry.date) {
           const dateBadge = document.createElement("span");
           dateBadge.className = "log-date";
           dateBadge.textContent = `[${entry.date}]`;
-          textWrap.appendChild(dateBadge);
+          metaRight.appendChild(dateBadge);
         }
 
+        const editBtn = document.createElement("button");
+        editBtn.type = "button";
+        editBtn.className = isEditing ? "log-edit-btn is-active" : "log-edit-btn";
+        editBtn.setAttribute("aria-label", `Edit or delete ${entry.text}`);
+        editBtn.setAttribute("aria-expanded", String(isEditing));
+        editBtn.title = "Edit / Delete entry";
+        editBtn.appendChild(createPencilIcon());
+        editBtn.addEventListener("click", () => {
+          editingLogId = editingLogId === entry.id ? null : entry.id;
+          renderLogbook();
+        });
+        metaRight.appendChild(editBtn);
+
+        textWrap.appendChild(metaRight);
         body.appendChild(textWrap);
+
+        if (entry.weather || entry.lessons) {
+          const detailBlock = document.createElement("div");
+          detailBlock.className = "log-subdetails";
+
+          if (entry.weather) {
+            const weatherLine = document.createElement("p");
+            weatherLine.className = "log-subdetail-line";
+            const k = document.createElement("span");
+            k.className = "subdetail-key";
+            k.textContent = "WEATHER: ";
+            const v = document.createElement("span");
+            v.textContent = entry.weather;
+            weatherLine.appendChild(k);
+            weatherLine.appendChild(v);
+            detailBlock.appendChild(weatherLine);
+          }
+
+          if (entry.lessons) {
+            const lessonsLine = document.createElement("p");
+            lessonsLine.className = "log-subdetail-line";
+            const k = document.createElement("span");
+            k.className = "subdetail-key";
+            k.textContent = "LESSONS: ";
+            const v = document.createElement("span");
+            v.textContent = entry.lessons;
+            lessonsLine.appendChild(k);
+            lessonsLine.appendChild(v);
+            detailBlock.appendChild(lessonsLine);
+          }
+
+          body.appendChild(detailBlock);
+        }
+
+        if (entry.type === "checklist" && Array.isArray(entry.items)) {
+          const checklistBox = document.createElement("div");
+          checklistBox.className = "log-checklist-box";
+
+          const tickedCount = entry.items.filter((i) => i.checked).length;
+          const statusLine = document.createElement("p");
+          statusLine.className =
+            tickedCount === entry.items.length && entry.items.length > 0
+              ? "checklist-progress is-complete"
+              : "checklist-progress is-incomplete";
+          statusLine.textContent =
+            tickedCount === entry.items.length && entry.items.length > 0
+              ? `ALL ITEMS TICKED (${tickedCount}/${entry.items.length})`
+              : `INCOMPLETE (${tickedCount}/${entry.items.length} TICKED)`;
+          checklistBox.appendChild(statusLine);
+
+          const ul = document.createElement("ul");
+          ul.className = "log-checklist-items";
+
+          entry.items.forEach((item, idx) => {
+            const itemLi = document.createElement("li");
+            itemLi.className = "log-checklist-item";
+
+            const label = document.createElement("label");
+            label.className = item.checked ? "checklist-item-label is-checked" : "checklist-item-label";
+
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.className = "fmc-checkbox";
+            cb.checked = item.checked;
+            cb.addEventListener("change", () => {
+              entry.items[idx].checked = cb.checked;
+              renderLogbook();
+            });
+
+            const span = document.createElement("span");
+            span.textContent = item.text;
+
+            label.appendChild(cb);
+            label.appendChild(span);
+            itemLi.appendChild(label);
+            ul.appendChild(itemLi);
+          });
+
+          checklistBox.appendChild(ul);
+          body.appendChild(checklistBox);
+        }
+
+        if ((entry.type === "flight" || entry.type === "issue") && entry.linkedChecklistId) {
+          const linkedChecklist = getChecklistById(currentFlight, entry.linkedChecklistId);
+          if (linkedChecklist) {
+            const unticked = getUntickedItems(linkedChecklist);
+            const total = (linkedChecklist.items || []).length;
+            const statusBanner = document.createElement("div");
+
+            if (unticked.length > 0 || total === 0) {
+              statusBanner.className = "checklist-link-banner is-warning";
+              statusBanner.setAttribute("role", "alert");
+              const untickedNames = unticked.map((i) => i.text).join(", ");
+              statusBanner.textContent =
+                total === 0
+                  ? `⚠ CHECKLIST WARNING [${linkedChecklist.text}]: Checklist has no items`
+                  : `⚠ CHECKLIST WARNING [${linkedChecklist.text}]: ${unticked.length} unticked — ${untickedNames}`;
+            } else {
+              statusBanner.className = "checklist-link-banner is-verified";
+              statusBanner.textContent = `✓ CHECKLIST VERIFIED [${linkedChecklist.text}] (${total}/${total})`;
+            }
+
+            body.appendChild(statusBanner);
+          }
+        }
 
         if (entry.photos && entry.photos.length > 0) {
           const thumbStrip = document.createElement("div");
@@ -526,10 +1316,19 @@
           body.appendChild(thumbStrip);
         }
 
+        if (isEditing) {
+          body.appendChild(createInlineEditor(entry));
+        }
+
         li.appendChild(dot);
         li.appendChild(body);
         fmcLogList.appendChild(li);
       });
+
+      if (!entryForm.hidden) {
+        populateChecklistSelect(entryLinkedChecklist, entryLinkedChecklist.value);
+        updateEntryFormLinkWarning();
+      }
 
       renderPhotosView();
       setView(activeView);
@@ -661,7 +1460,9 @@
       searchResultsList.innerHTML = "";
 
       const matches = flights.filter((flight) => {
-        const logText = flight.logs.map((l) => `${l.label} ${l.text}`).join(" ");
+        const logText = flight.logs
+          .map((l) => `${l.label} ${l.text} ${l.weather || ""} ${l.lessons || ""}`)
+          .join(" ");
         const haystack = `${flight.name} ${flight.date} ${flight.flightTime} ${flight.tags.join(" ")} ${logText}`.toLowerCase();
         return haystack.includes(cleaned);
       });
@@ -720,6 +1521,25 @@
       newTagInput.value = "";
     });
 
+    entryType.addEventListener("change", syncEntryFormMode);
+    entryLinkedChecklist.addEventListener("change", updateEntryFormLinkWarning);
+    entryDate.addEventListener("input", () => formatDateInput(entryDate));
+
+    addChecklistItemBtn.addEventListener("click", () => {
+      const val = newChecklistItemInput.value.trim();
+      if (!val) return;
+      draftChecklistItems.push({ text: val, checked: false });
+      newChecklistItemInput.value = "";
+      renderChecklistBuilder();
+    });
+
+    newChecklistItemInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addChecklistItemBtn.click();
+      }
+    });
+
     entryPhotosInput.addEventListener("change", () => {
       const files = Array.from(entryPhotosInput.files || []);
       files.forEach((file) => {
@@ -740,6 +1560,9 @@
         const dd = String(now.getDate()).padStart(2, "0");
         const mm = String(now.getMonth() + 1).padStart(2, "0");
         entryDate.value = `${dd}/${mm}/${now.getFullYear()}`;
+        draftChecklistItems = DEFAULT_CHECKLIST_ITEMS.map((item) => ({ ...item }));
+        renderChecklistBuilder();
+        syncEntryFormMode();
         entryNote.focus();
       }
     });
@@ -748,6 +1571,8 @@
       entryForm.hidden = true;
       entryForm.reset();
       pendingPhotos = [];
+      draftChecklistItems = [];
+      entryLinkWarning.hidden = true;
       renderPendingPhotos();
     });
 
@@ -757,41 +1582,54 @@
       if (!note) return;
 
       const type = entryType.value;
-      const labelMap = {
-        flight: "Flight",
-        maintenance: "Maintenance",
-        issue: "Flight Issue"
-      };
-      const label = labelMap[type] || "Flight";
+      const label = LABEL_MAP[type] || "Flight";
       const dateStr = entryDate.value.trim();
       const durationStr = entryDuration.value.trim();
 
-      currentFlight.logs.unshift({
+      const newEntry = {
+        id: nextId(type === "checklist" ? "chk" : "log"),
         type,
         label,
         text: note,
         date: dateStr,
         photos: [...pendingPhotos]
-      });
+      };
+
+      if (type === "checklist") {
+        newEntry.items = draftChecklistItems
+          .map((item) => ({ text: item.text.trim(), checked: Boolean(item.checked) }))
+          .filter((item) => item.text.length > 0);
+      } else {
+        newEntry.weather = entryWeather.value.trim();
+        newEntry.lessons = entryLessons.value.trim();
+        newEntry.linkedChecklistId =
+          type === "flight" || type === "issue" ? entryLinkedChecklist.value : "";
+      }
+
+      currentFlight.logs.unshift(newEntry);
 
       if (pendingPhotos.length > 0) {
         currentFlight.hasPhoto = true;
       }
 
-      if (type !== "maintenance" && dateStr) {
+      if ((type === "flight" || type === "issue") && dateStr) {
         currentFlight.date = dateStr;
       }
 
-      const addedSeconds = toSeconds(durationStr);
-      if (addedSeconds > 0) {
-        currentFlight.flightTime = fromSeconds(toSeconds(currentFlight.flightTime) + addedSeconds);
+      if (type !== "checklist") {
+        const addedSeconds = toSeconds(durationStr);
+        if (addedSeconds > 0) {
+          currentFlight.flightTime = fromSeconds(toSeconds(currentFlight.flightTime) + addedSeconds);
+        }
       }
 
       pendingPhotos = [];
+      draftChecklistItems = [];
       renderPendingPhotos();
-      renderLogbook();
       entryForm.reset();
+      entryLinkWarning.hidden = true;
       entryForm.hidden = true;
+      renderLogbook();
     });
 
     lightboxClose.addEventListener("click", closeLightbox);
@@ -799,7 +1637,13 @@
       if (event.target === photoLightbox) closeLightbox();
     });
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !photoLightbox.hidden) closeLightbox();
+      if (event.key !== "Escape") return;
+      if (!photoLightbox.hidden) {
+        closeLightbox();
+      } else if (editingLogId !== null) {
+        editingLogId = null;
+        renderLogbook();
+      }
     });
 
     let lastScrollY = window.scrollY;
@@ -822,6 +1666,34 @@
     window.addEventListener("scroll", handleNavbarScroll, { passive: true });
     handleNavbarScroll();
     renderLogbook();
+
+    const profileMenuWrap = document.getElementById("profile-menu-wrap");
+    const profileBtn = document.getElementById("profile-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+
+    function setProfileMenuOpen(isOpen) {
+      profileDropdown.classList.toggle("is-open", isOpen);
+      profileBtn.classList.toggle("is-active", isOpen);
+      profileBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    profileBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setProfileMenuOpen(!profileDropdown.classList.contains("is-open"));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!profileMenuWrap.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && profileDropdown.classList.contains("is-open")) {
+        setProfileMenuOpen(false);
+        profileBtn.focus();
+      }
+    });
   </script>
 </body>
 </html>
