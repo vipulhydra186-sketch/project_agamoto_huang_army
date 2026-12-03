@@ -86,12 +86,9 @@
             <div class="field-group">
               <label for="dob">Date of Birth</label>
               <input
-                type="text"
+                type="date"
                 id="dob"
                 name="dob"
-                inputmode="numeric"
-                maxlength="10"
-                autocomplete="bday"
                 placeholder="dd/mm/yyyy"
                 required
               />
@@ -154,7 +151,7 @@
           </p>
 
           <div class="form-actions">
-            <button type="submit" class="signup-btn">Sign Up</button>
+            <button type="submit" class="signup-btn" id="rb1">Sign Up</button>
             <a href="Login_Page.html" class="login-link">Log In</a>
           </div>
         </form>
@@ -392,7 +389,8 @@
       </g>
     </svg>
   </div>
-
+  <p id="rp1"></p>
+ <script src="f.js"></script>
   <script>
     const dobInput = document.getElementById("dob");
     const passwordInput = document.getElementById("password");
@@ -402,44 +400,7 @@
     // Allows 6 or more numeric digits (0–9)
     const minSixDigitsPattern = /^\d{6,}$/;
 
-    function validateDob() {
-      const digits = dobInput.value.replace(/\D/g, "").slice(0, 8);
-      let formatted = digits;
-
-      if (digits.length > 4) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-      } else if (digits.length > 2) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
-      }
-
-      if (dobInput.value !== formatted) {
-        dobInput.value = formatted;
-      }
-
-      if (digits.length < 8) {
-        dobInput.setCustomValidity("Enter date in dd/mm/yyyy format.");
-        return;
-      }
-
-      const day = Number(digits.slice(0, 2));
-      const month = Number(digits.slice(2, 4));
-      const year = Number(digits.slice(4, 8));
-      const parsedDate = new Date(year, month - 1, day);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      const isValidDate =
-        year >= 1900 &&
-        parsedDate.getFullYear() === year &&
-        parsedDate.getMonth() === month - 1 &&
-        parsedDate.getDate() === day &&
-        parsedDate <= today;
-
-      dobInput.setCustomValidity(
-        isValidDate ? "" : "Please enter a valid date of birth (dd/mm/yyyy)."
-      );
-    }
-
+    
     function setPasswordState(passwordMsg, confirmMsg, hintText, hintClass = "") {
       passwordInput.setCustomValidity(passwordMsg);
       confirmInput.setCustomValidity(confirmMsg);
