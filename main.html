@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiLOG — Flight Records</title>
+  <link rel="stylesheet" href="main.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="main.html" class="nav-brand">PiLOG</a>
+
+      <div class="nav-right">
+        <div class="search-box">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search aircraft, date, or tag..."
+            aria-label="Search flight records"
+          />
+        </div>
+
+        <button type="button" class="profile-btn" aria-label="Pilot profile" title="Pilot Profile">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="8.5" r="3.5" />
+            <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-sheet">
+    <div class="welcome-row">
+      <h1 class="welcome-heading">Welcome Pilot</h1>
+    </div>
+
+    <section class="stats-section" aria-label="Flight statistics">
+      <h2 class="section-heading">Flight Stats</h2>
+      <div class="stats-row">
+        <p class="stat-item">
+          Total Flights - <span class="stat-value" id="total-flights">0</span>
+        </p>
+        <p class="stat-item">
+          Total Flight Hours - <span class="stat-value" id="total-hours">00:00:00</span>
+        </p>
+      </div>
+    </section>
+
+    <h2 class="section-heading records-heading">Flight Records</h2>
+
+    <section class="records-list" id="records-list" aria-label="Past flight records">
+      <article class="flight-card has-photo" data-search="skyhawk trainer plane 1 light 14/11/2026">
+        <div class="card-photo">
+          <p class="photo-placeholder">Space for photos of any uploaded to project</p>
+        </div>
+
+        <div class="card-divider" aria-hidden="true"></div>
+
+        <div class="card-content">
+          <div class="card-details">
+            <h2 class="aircraft-title">Flight Aircraft: SkyHawk Trainer</h2>
+            <p class="flight-meta">Date: 14/11/2026</p>
+            <p class="flight-meta">Flight Time: 00:24:15</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="tags-block">
+              <span class="tags-label">Tags</span>
+              <div class="tags-row">
+                <span class="tag-chip">PLANE 1</span>
+                <span class="tag-chip">Light</span>
+              </div>
+            </div>
+
+            <a href="#logbook-1" class="logbook-btn">View Logbook</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="pin-btn"
+          aria-label="Pin flight record"
+          aria-pressed="false"
+          title="Pin record"
+        >
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M11 8.5L6.5 22L15 24.5"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="12"
+              y="10.5"
+              width="12"
+              height="14.5"
+              rx="1.5"
+              fill="#353535"
+              stroke="#ffffff"
+              stroke-width="1.6"
+            />
+            <path
+              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+      </article>
+
+      <article class="flight-card" data-search="falcon foamie mk ii plane 1 light 02/11/2026">
+        <div class="card-content">
+          <div class="card-details">
+            <h2 class="aircraft-title">Flight Aircraft: Falcon Foamie Mk II</h2>
+            <p class="flight-meta">Date: 02/11/2026</p>
+            <p class="flight-meta">Flight Time: 00:18:40</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="tags-block">
+              <span class="tags-label">Tags</span>
+              <div class="tags-row">
+                <span class="tag-chip">PLANE 1</span>
+                <span class="tag-chip">Light</span>
+              </div>
+            </div>
+
+            <a href="#logbook-2" class="logbook-btn">View Logbook</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="pin-btn"
+          aria-label="Pin flight record"
+          aria-pressed="false"
+          title="Pin record"
+        >
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M11 8.5L6.5 22L15 24.5"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="12"
+              y="10.5"
+              width="12"
+              height="14.5"
+              rx="1.5"
+              fill="#353535"
+              stroke="#ffffff"
+              stroke-width="1.6"
+            />
+            <path
+              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+      </article>
+
+      <article class="flight-card has-photo" data-search="balsa cub 1200 plane 2 electric 24/10/2026">
+        <div class="card-photo">
+          <p class="photo-placeholder">Space for photos of any uploaded to project</p>
+        </div>
+
+        <div class="card-divider" aria-hidden="true"></div>
+
+        <div class="card-content">
+          <div class="card-details">
+            <h2 class="aircraft-title">Flight Aircraft: Balsa Cub 1200</h2>
+            <p class="flight-meta">Date: 24/10/2026</p>
+            <p class="flight-meta">Flight Time: 00:31:05</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="tags-block">
+              <span class="tags-label">Tags</span>
+              <div class="tags-row">
+                <span class="tag-chip">PLANE 2</span>
+                <span class="tag-chip">Electric</span>
+              </div>
+            </div>
+
+            <a href="#logbook-3" class="logbook-btn">View Logbook</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="pin-btn"
+          aria-label="Pin flight record"
+          aria-pressed="false"
+          title="Pin record"
+        >
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M11 8.5L6.5 22L15 24.5"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="12"
+              y="10.5"
+              width="12"
+              height="14.5"
+              rx="1.5"
+              fill="#353535"
+              stroke="#ffffff"
+              stroke-width="1.6"
+            />
+            <path
+              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+      </article>
+
+      <article class="flight-card" data-search="delta wing x1 plane 3 test 11/10/2026">
+        <div class="card-content">
+          <div class="card-details">
+            <h2 class="aircraft-title">Flight Aircraft: Delta Wing X1</h2>
+            <p class="flight-meta">Date: 11/10/2026</p>
+            <p class="flight-meta">Flight Time: 00:14:50</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="tags-block">
+              <span class="tags-label">Tags</span>
+              <div class="tags-row">
+                <span class="tag-chip">PLANE 3</span>
+                <span class="tag-chip">Test</span>
+              </div>
+            </div>
+
+            <a href="#logbook-4" class="logbook-btn">View Logbook</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="pin-btn"
+          aria-label="Pin flight record"
+          aria-pressed="false"
+          title="Pin record"
+        >
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M11 8.5L6.5 22L15 24.5"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="12"
+              y="10.5"
+              width="12"
+              height="14.5"
+              rx="1.5"
+              fill="#353535"
+              stroke="#ffffff"
+              stroke-width="1.6"
+            />
+            <path
+              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+      </article>
+    </section>
+
+    <p class="empty-state" id="empty-state" hidden>
+      No matching flight records found.
+    </p>
+  </main>
+
+  <script>
+    const navbar = document.getElementById("navbar");
+    const searchInput = document.getElementById("search-input");
+    const recordsList = document.getElementById("records-list");
+    const emptyState = document.getElementById("empty-state");
+    const cards = Array.from(recordsList.querySelectorAll(".flight-card"));
+    const totalFlightsEl = document.getElementById("total-flights");
+    const totalHoursEl = document.getElementById("total-hours");
+
+    function updateFlightStats() {
+      totalFlightsEl.textContent = cards.length;
+
+      let totalSeconds = 0;
+
+      cards.forEach((card) => {
+        const match = card.textContent.match(/Flight Time:\s*(\d+):(\d+):(\d+)/i);
+        if (!match) return;
+
+        const hours = Number(match[1]);
+        const minutes = Number(match[2]);
+        const seconds = Number(match[3]);
+        totalSeconds += hours * 3600 + minutes * 60 + seconds;
+      });
+
+      const hrs = Math.floor(totalSeconds / 3600);
+      const mins = Math.floor((totalSeconds % 3600) / 60);
+      const secs = totalSeconds % 60;
+
+      const pad = (n) => String(n).padStart(2, "0");
+      totalHoursEl.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    updateFlightStats();
+
+    let lastScrollY = window.scrollY;
+    const shrinkThreshold = 24;
+
+    function handleNavbarScroll() {
+      const currentY = window.scrollY;
+
+      if (currentY <= shrinkThreshold) {
+        navbar.classList.remove("is-scrolled");
+      } else if (currentY > lastScrollY) {
+        navbar.classList.add("is-scrolled");
+      } else if (currentY < lastScrollY - 8) {
+        navbar.classList.remove("is-scrolled");
+      }
+
+      lastScrollY = currentY;
+    }
+
+    window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+    handleNavbarScroll();
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const searchableText = `${card.dataset.search || ""} ${card.textContent}`.toLowerCase();
+        const isMatch = searchableText.includes(query);
+        card.hidden = !isMatch;
+        if (isMatch) visibleCount += 1;
+      });
+
+      emptyState.hidden = visibleCount > 0;
+    });
+
+    recordsList.addEventListener("click", (event) => {
+      const pinBtn = event.target.closest(".pin-btn");
+      if (!pinBtn) return;
+
+      const isPinned = pinBtn.classList.toggle("is-pinned");
+      pinBtn.setAttribute("aria-pressed", String(isPinned));
+    });
+  </script>
+</body>
+</html>
