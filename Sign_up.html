@@ -63,7 +63,11 @@
           <line x1="82" y1="125" x2="121" y2="125" stroke="#353535" stroke-width="6" />
         </svg>
       </div>
+
+      <!-- Full-height charcoal divider -->
       <div class="card-divider" aria-hidden="true"></div>
+
+      <!-- Right panel: Light gray background with sign-up form -->
       <div class="card-right">
         <form class="signup-form" id="signup-form" action="#" method="post">
           <div class="form-grid">
@@ -81,7 +85,16 @@
 
             <div class="field-group">
               <label for="dob">Date of Birth</label>
-              <input type="date" id="dob">
+              <input
+                type="text"
+                id="dob"
+                name="dob"
+                inputmode="numeric"
+                maxlength="10"
+                autocomplete="bday"
+                placeholder="dd/mm/yyyy"
+                required
+              />
             </div>
 
             <div class="field-group">
@@ -128,20 +141,20 @@
                 id="confirm-password"
                 name="confirm-password"
                 inputmode="numeric"
-                maxlength="6"
+                minlength="6"
                 autocomplete="new-password"
                 placeholder="Re-enter password"
                 required
               />
             </div>
           </div>
+
           <p class="password-hint" id="password-hint" aria-live="polite">
             Password must be at-least 6 digits
           </p>
 
           <div class="form-actions">
-            <button type="submit" class="signup-btn" id="rb1">Sign Up</button>
-            <p id="rp1"></p>
+            <button type="submit" class="signup-btn">Sign Up</button>
             <a href="Login_Page.html" class="login-link">Log In</a>
           </div>
         </form>
@@ -379,55 +392,108 @@
       </g>
     </svg>
   </div>
-  
+
   <script>
     const dobInput = document.getElementById("dob");
     const passwordInput = document.getElementById("password");
     const confirmInput = document.getElementById("confirm-password");
     const passwordHint = document.getElementById("password-hint");
-    const sixDigitPattern = /^\d{6}$/;
 
-    
-    
+    // Allows 6 or more numeric digits (0–9)
+    const minSixDigitsPattern = /^\d{6,}$/;
+
+    function validateDob() {
+      const digits = dobInput.value.replace(/\D/g, "").slice(0, 8);
+      let formatted = digits;
+
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+
+      if (dobInput.value !== formatted) {
+        dobInput.value = formatted;
+      }
+
+      if (digits.length < 8) {
+        dobInput.setCustomValidity("Enter date in dd/mm/yyyy format.");
+        return;
+      }
+
+      const day = Number(digits.slice(0, 2));
+      const month = Number(digits.slice(2, 4));
+      const year = Number(digits.slice(4, 8));
+      const parsedDate = new Date(year, month - 1, day);
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      const isValidDate =
+        year >= 1900 &&
+        parsedDate.getFullYear() === year &&
+        parsedDate.getMonth() === month - 1 &&
+        parsedDate.getDate() === day &&
+        parsedDate <= today;
+
+      dobInput.setCustomValidity(
+        isValidDate ? "" : "Please enter a valid date of birth (dd/mm/yyyy)."
+      );
+    }
+
+    function setPasswordState(passwordMsg, confirmMsg, hintText, hintClass = "") {
+      passwordInput.setCustomValidity(passwordMsg);
+      confirmInput.setCustomValidity(confirmMsg);
+      passwordHint.textContent = hintText;
+      passwordHint.classList.remove("hint-error", "hint-valid");
+
+      if (hintClass) {
+        passwordHint.classList.add(hintClass);
+      }
+    }
+
     function validatePasswords() {
       const pass = passwordInput.value;
       const confirm = confirmInput.value;
 
-      passwordHint.classList.remove("hint-error", "hint-valid");
-
       if (!pass) {
-        passwordInput.setCustomValidity("Please enter a 6-digit password.");
-        confirmInput.setCustomValidity("Please confirm your password.");
-        passwordHint.textContent = "Password must be 6 digits";
+        setPasswordState(
+          "Please enter a password with at least 6 digits.",
+          "Please confirm your password.",
+          "Password must be at least 6 digits"
+        );
         return;
       }
 
-      if (!sixDigitPattern.test(pass)) {
-        passwordInput.setCustomValidity("Password must be exactly 6 digits.");
-        confirmInput.setCustomValidity("Password must be 6 digits first.");
-        passwordHint.textContent = "Password must be exactly 6 digits (0–9)";
-        passwordHint.classList.add("hint-error");
+      if (!minSixDigitsPattern.test(pass)) {
+        setPasswordState(
+          "Password must be at least 6 digits (0–9).",
+          "Password must be at least 6 digits first.",
+          "Password must be at least 6 digits (0–9)",
+          "hint-error"
+        );
         return;
       }
-
-      passwordInput.setCustomValidity("");
 
       if (!confirm) {
-        confirmInput.setCustomValidity("Please confirm your 6-digit password.");
-        passwordHint.textContent = "6-digit password set — confirm to continue";
+        setPasswordState(
+          "",
+          "Please confirm your password.",
+          "Password set — confirm to continue"
+        );
         return;
       }
 
       if (pass !== confirm) {
-        confirmInput.setCustomValidity("Passwords do not match.");
-        passwordHint.textContent = "Passwords do not match";
-        passwordHint.classList.add("hint-error");
+        setPasswordState(
+          "",
+          "Passwords do not match.",
+          "Passwords do not match",
+          "hint-error"
+        );
         return;
       }
 
-      confirmInput.setCustomValidity("");
-      passwordHint.textContent = "6-digit password confirmed";
-      passwordHint.classList.add("hint-valid");
+      setPasswordState("", "", "Password confirmed", "hint-valid");
     }
 
     dobInput.addEventListener("input", validateDob);
