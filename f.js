@@ -9,48 +9,71 @@ const rp1 = document.getElementById('rp1')
 const lname = document.getElementById('lname')
 const lpass = document.getElementById('lpass')
 const lb1 = document.getElementById('lb1')
+const lp1 = document.getElementById('lp1')
 
-rb1.addEventListener("click",()=>{
-    fetch('http://localhost:5001/register',{
-        method : 'POST',
-        headers : {
-            "Content-Type": "application/json"
-        },
-        body : JSON.stringify({
-            username : rname.value,
-            password : rpass.value,
-            fullname : rfullname.value,
-            dob : rdob.value,
-            email : remail.value
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log(data)
-        rp1.textContent = data.message
-    })
-})
- lb1.addEventListener("click",()=>{
-    
-     fetch(`http://localhost:5001/login`,{
-         method:'POST',
-         headers : {
-             'Content-Type': 'application/json'
-        },
-         body : JSON.stringify({
-             username : lname.value,
-             password : lpass.value
-         })
-     })
-     .then(response => response.json())
-     .then(data =>{
+// rb1.addEventListener("click",()=>{
+//     fetch('http://localhost:5001/register',{
+//         method : 'POST',
+//         headers : {
+//             "Content-Type": "application/json"
+//         },
+//         body : JSON.stringify({
+//             username : rname.value,
+//             password : rpass.value,
+//             fullname : rfullname.value,
+//             dob : rdob.value,
+//             email : remail.value
+//         })
+//     })
+//     .then(response => response.json())
+//     .then(data => {
+//         console.log(data)
+//         rp1.textContent = data.message
+
+//     })
+// })
+
+const loginForm = document.querySelector('.login-form');
+
+loginForm.addEventListener('submit', async (event) => {
+
+    // Stop default HTML form submission
+    event.preventDefault();
+
+    lp1.textContent = '';
+
+    try {
+        const response = await fetch('http://localhost:5001/login', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                username: lname.value,
+                password: lpass.value
+            })
+        });
+
+        const data = await response.json();
+
         console.log(data);
-        if (data.message === 'Login successful') {
-            window.location.href = 'home.html';
+
+        if (response.ok && data.message === 'Login successful') {
+
+            // Navigate ONLY after successful authentication
+            window.location.href = 'main.html';
+
+        } else {
+
+            lp1.textContent = data.message || 'Login failed';
+
         }
-        else {
-            lp1.textContent = data.message;
-        }
-     })
-     .catch(error => console.log(error));
- })
+
+    } catch (error) {
+
+        console.log(error);
+        lp1.textContent = 'Unable to connect to server';
+
+    }
+
+});
