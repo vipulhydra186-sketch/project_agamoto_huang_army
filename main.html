@@ -35,20 +35,58 @@
           />
         </div>
 
-        <button type="button" class="profile-btn" aria-label="Pilot profile" title="Pilot Profile">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
+        <div class="profile-menu-wrap" id="profile-menu-wrap">
+          <button
+            type="button"
+            class="profile-btn"
+            id="profile-btn"
+            aria-label="Pilot profile menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="profile-dropdown"
+            title="Pilot Profile"
           >
-            <circle cx="12" cy="8.5" r="3.5" />
-            <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
+            </svg>
+          </button>
+
+          <nav class="profile-dropdown" id="profile-dropdown" role="menu" aria-label="Account menu">
+            <a href="#profile" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20c1.4-3.6 4.1-5.5 7.5-5.5s6.1 1.9 7.5 5.5" />
+              </svg>
+              <span>Profile</span>
+            </a>
+
+            <a href="#settings" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </a>
+
+            <a href="Login_Page.html" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Sign Out</span>
+            </a>
+          </nav>
+        </div>
       </div>
     </div>
   </header>
@@ -73,7 +111,12 @@
     <h2 class="section-heading records-heading">Flight Records</h2>
 
     <section class="records-list" id="records-list" aria-label="Past flight records">
-      <article class="flight-card has-photo" data-search="skyhawk trainer plane 1 light 14/11/2026">
+      <article
+        class="flight-card has-photo"
+        data-flight-id="skyhawk-trainer"
+        data-aircraft="SkyHawk Trainer"
+        data-search="skyhawk trainer plane 1 light 14/11/2026"
+      >
         <div class="card-photo">
           <p class="photo-placeholder">Space for photos of any uploaded to project</p>
         </div>
@@ -96,44 +139,49 @@
               </div>
             </div>
 
-            <a href="#logbook-1" class="logbook-btn">View Logbook</a>
+            <a href="logbook.html?flight=skyhawk-trainer" class="logbook-btn">View Logbook</a>
           </div>
         </div>
 
-        <button
-          type="button"
-          class="pin-btn"
-          aria-label="Pin flight record"
-          aria-pressed="false"
-          title="Pin record"
-        >
+        <button type="button" class="notes-btn" aria-label="Open notes for SkyHawk Trainer" title="Notes">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path
-              d="M11 8.5L6.5 22L15 24.5"
+            <rect
+              x="6"
+              y="9.5"
+              width="12"
+              height="15"
+              rx="1.8"
+              transform="rotate(-12 12 17)"
               stroke="#ffffff"
-              stroke-width="1.6"
-              stroke-linecap="round"
+              stroke-width="1.75"
               stroke-linejoin="round"
             />
             <rect
+              class="note-front"
               x="12"
-              y="10.5"
-              width="12"
-              height="14.5"
-              rx="1.5"
-              fill="#353535"
+              y="10"
+              width="13"
+              height="15.5"
+              rx="1.8"
               stroke="#ffffff"
-              stroke-width="1.6"
+              stroke-width="1.75"
+              stroke-linejoin="round"
             />
-            <path
-              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
-              fill="#ffffff"
-            />
+            <g transform="translate(21.5, 9.5) rotate(35)">
+              <rect x="-3.2" y="-5.4" width="6.4" height="2" rx="1" fill="#ffffff" />
+              <path d="M -2 -3.4 L 2 -3.4 L 3.4 0.6 L -3.4 0.6 Z" fill="#ffffff" />
+              <line x1="0" y1="0.6" x2="0" y2="5.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </g>
           </svg>
         </button>
       </article>
 
-      <article class="flight-card" data-search="falcon foamie mk ii plane 1 light 02/11/2026">
+      <article
+        class="flight-card"
+        data-flight-id="falcon-foamie"
+        data-aircraft="Falcon Foamie Mk II"
+        data-search="falcon foamie mk ii plane 1 light 02/11/2026"
+      >
         <div class="card-content">
           <div class="card-details">
             <h2 class="aircraft-title">Flight Aircraft: Falcon Foamie Mk II</h2>
@@ -150,44 +198,49 @@
               </div>
             </div>
 
-            <a href="#logbook-2" class="logbook-btn">View Logbook</a>
+            <a href="logbook.html?flight=falcon-foamie" class="logbook-btn">View Logbook</a>
           </div>
         </div>
 
-        <button
-          type="button"
-          class="pin-btn"
-          aria-label="Pin flight record"
-          aria-pressed="false"
-          title="Pin record"
-        >
+        <button type="button" class="notes-btn" aria-label="Open notes for Falcon Foamie Mk II" title="Notes">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path
-              d="M11 8.5L6.5 22L15 24.5"
+            <rect
+              x="6"
+              y="9.5"
+              width="12"
+              height="15"
+              rx="1.8"
+              transform="rotate(-12 12 17)"
               stroke="#ffffff"
-              stroke-width="1.6"
-              stroke-linecap="round"
+              stroke-width="1.75"
               stroke-linejoin="round"
             />
             <rect
+              class="note-front"
               x="12"
-              y="10.5"
-              width="12"
-              height="14.5"
-              rx="1.5"
-              fill="#353535"
+              y="10"
+              width="13"
+              height="15.5"
+              rx="1.8"
               stroke="#ffffff"
-              stroke-width="1.6"
+              stroke-width="1.75"
+              stroke-linejoin="round"
             />
-            <path
-              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
-              fill="#ffffff"
-            />
+            <g transform="translate(21.5, 9.5) rotate(35)">
+              <rect x="-3.2" y="-5.4" width="6.4" height="2" rx="1" fill="#ffffff" />
+              <path d="M -2 -3.4 L 2 -3.4 L 3.4 0.6 L -3.4 0.6 Z" fill="#ffffff" />
+              <line x1="0" y1="0.6" x2="0" y2="5.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </g>
           </svg>
         </button>
       </article>
 
-      <article class="flight-card has-photo" data-search="balsa cub 1200 plane 2 electric 24/10/2026">
+      <article
+        class="flight-card has-photo"
+        data-flight-id="balsa-cub"
+        data-aircraft="Balsa Cub 1200"
+        data-search="balsa cub 1200 plane 2 electric 24/10/2026"
+      >
         <div class="card-photo">
           <p class="photo-placeholder">Space for photos of any uploaded to project</p>
         </div>
@@ -210,44 +263,49 @@
               </div>
             </div>
 
-            <a href="#logbook-3" class="logbook-btn">View Logbook</a>
+            <a href="logbook.html?flight=balsa-cub" class="logbook-btn">View Logbook</a>
           </div>
         </div>
 
-        <button
-          type="button"
-          class="pin-btn"
-          aria-label="Pin flight record"
-          aria-pressed="false"
-          title="Pin record"
-        >
+        <button type="button" class="notes-btn" aria-label="Open notes for Balsa Cub 1200" title="Notes">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path
-              d="M11 8.5L6.5 22L15 24.5"
+            <rect
+              x="6"
+              y="9.5"
+              width="12"
+              height="15"
+              rx="1.8"
+              transform="rotate(-12 12 17)"
               stroke="#ffffff"
-              stroke-width="1.6"
-              stroke-linecap="round"
+              stroke-width="1.75"
               stroke-linejoin="round"
             />
             <rect
+              class="note-front"
               x="12"
-              y="10.5"
-              width="12"
-              height="14.5"
-              rx="1.5"
-              fill="#353535"
+              y="10"
+              width="13"
+              height="15.5"
+              rx="1.8"
               stroke="#ffffff"
-              stroke-width="1.6"
+              stroke-width="1.75"
+              stroke-linejoin="round"
             />
-            <path
-              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
-              fill="#ffffff"
-            />
+            <g transform="translate(21.5, 9.5) rotate(35)">
+              <rect x="-3.2" y="-5.4" width="6.4" height="2" rx="1" fill="#ffffff" />
+              <path d="M -2 -3.4 L 2 -3.4 L 3.4 0.6 L -3.4 0.6 Z" fill="#ffffff" />
+              <line x1="0" y1="0.6" x2="0" y2="5.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </g>
           </svg>
         </button>
       </article>
 
-      <article class="flight-card" data-search="delta wing x1 plane 3 test 11/10/2026">
+      <article
+        class="flight-card"
+        data-flight-id="delta-wing"
+        data-aircraft="Delta Wing X1"
+        data-search="delta wing x1 plane 3 test 11/10/2026"
+      >
         <div class="card-content">
           <div class="card-details">
             <h2 class="aircraft-title">Flight Aircraft: Delta Wing X1</h2>
@@ -264,39 +322,39 @@
               </div>
             </div>
 
-            <a href="#logbook-4" class="logbook-btn">View Logbook</a>
+            <a href="logbook.html?flight=delta-wing" class="logbook-btn">View Logbook</a>
           </div>
         </div>
 
-        <button
-          type="button"
-          class="pin-btn"
-          aria-label="Pin flight record"
-          aria-pressed="false"
-          title="Pin record"
-        >
+        <button type="button" class="notes-btn" aria-label="Open notes for Delta Wing X1" title="Notes">
           <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path
-              d="M11 8.5L6.5 22L15 24.5"
+            <rect
+              x="6"
+              y="9.5"
+              width="12"
+              height="15"
+              rx="1.8"
+              transform="rotate(-12 12 17)"
               stroke="#ffffff"
-              stroke-width="1.6"
-              stroke-linecap="round"
+              stroke-width="1.75"
               stroke-linejoin="round"
             />
             <rect
+              class="note-front"
               x="12"
-              y="10.5"
-              width="12"
-              height="14.5"
-              rx="1.5"
-              fill="#353535"
+              y="10"
+              width="13"
+              height="15.5"
+              rx="1.8"
               stroke="#ffffff"
-              stroke-width="1.6"
+              stroke-width="1.75"
+              stroke-linejoin="round"
             />
-            <path
-              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
-              fill="#ffffff"
-            />
+            <g transform="translate(21.5, 9.5) rotate(35)">
+              <rect x="-3.2" y="-5.4" width="6.4" height="2" rx="1" fill="#ffffff" />
+              <path d="M -2 -3.4 L 2 -3.4 L 3.4 0.6 L -3.4 0.6 Z" fill="#ffffff" />
+              <line x1="0" y1="0.6" x2="0" y2="5.4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </g>
           </svg>
         </button>
       </article>
@@ -307,14 +365,63 @@
     </p>
   </main>
 
+  <a href="new-flight.html" class="fab-add-btn" id="fab-add-btn" aria-label="Add new flight card" title="New Flight Card">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  </a>
+
+  <div class="notes-backdrop" id="notes-backdrop" hidden>
+    <aside
+      class="notes-panel"
+      id="notes-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="notes-heading"
+    >
+      <div class="notes-header">
+        <h2 class="notes-heading" id="notes-heading">Notes</h2>
+        <p class="notes-aircraft" id="notes-aircraft"></p>
+        <button type="button" class="notes-close-btn" id="notes-close-btn" aria-label="Close notes">&times;</button>
+      </div>
+      <textarea
+        id="notes-textarea"
+        class="notes-textarea"
+        placeholder="Write notes for this aircraft..."
+        aria-label="Aircraft notes"
+      ></textarea>
+    </aside>
+  </div>
+
   <script>
     const navbar = document.getElementById("navbar");
+    const fabAddBtn = document.getElementById("fab-add-btn");
     const searchInput = document.getElementById("search-input");
     const recordsList = document.getElementById("records-list");
     const emptyState = document.getElementById("empty-state");
     const cards = Array.from(recordsList.querySelectorAll(".flight-card"));
     const totalFlightsEl = document.getElementById("total-flights");
     const totalHoursEl = document.getElementById("total-hours");
+
+    const profileMenuWrap = document.getElementById("profile-menu-wrap");
+    const profileBtn = document.getElementById("profile-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+
+    const notesBackdrop = document.getElementById("notes-backdrop");
+    const notesAircraftEl = document.getElementById("notes-aircraft");
+    const notesTextarea = document.getElementById("notes-textarea");
+    const notesCloseBtn = document.getElementById("notes-close-btn");
+
+    const flightNotes = {
+      "skyhawk-trainer": "Check propeller balance before next outing.\nTrim rudder slightly right in crosswinds.",
+      "falcon-foamie": "",
+      "balsa-cub": "",
+      "delta-wing": ""
+    };
+
+    let activeFlightId = null;
+    let activeNotesBtn = null;
 
     function updateFlightStats() {
       totalFlightsEl.textContent = cards.length;
@@ -339,12 +446,52 @@
       totalHoursEl.textContent = `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
     }
 
+    function syncNoteIndicators() {
+      cards.forEach((card) => {
+        const id = card.dataset.flightId;
+        const btn = card.querySelector(".notes-btn");
+        if (!btn) return;
+        const hasText = Boolean((flightNotes[id] || "").trim());
+        btn.classList.toggle("has-notes", hasText);
+      });
+    }
+
+    function setProfileMenuOpen(isOpen) {
+      profileDropdown.classList.toggle("is-open", isOpen);
+      profileBtn.classList.toggle("is-active", isOpen);
+      profileBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    function openNotes(card, btn) {
+      setProfileMenuOpen(false);
+      activeFlightId = card.dataset.flightId;
+      activeNotesBtn = btn;
+      notesAircraftEl.textContent = card.dataset.aircraft || "";
+      notesTextarea.value = flightNotes[activeFlightId] || "";
+      notesBackdrop.hidden = false;
+      notesTextarea.focus();
+    }
+
+    function closeNotes() {
+      if (activeFlightId !== null) {
+        flightNotes[activeFlightId] = notesTextarea.value;
+        syncNoteIndicators();
+      }
+      notesBackdrop.hidden = true;
+      if (activeNotesBtn) {
+        activeNotesBtn.focus();
+      }
+      activeFlightId = null;
+      activeNotesBtn = null;
+    }
+
     updateFlightStats();
+    syncNoteIndicators();
 
     let lastScrollY = window.scrollY;
     const shrinkThreshold = 24;
 
-    function handleNavbarScroll() {
+    function handleScroll() {
       const currentY = window.scrollY;
 
       if (currentY <= shrinkThreshold) {
@@ -355,11 +502,24 @@
         navbar.classList.remove("is-scrolled");
       }
 
+      fabAddBtn.classList.toggle("is-scrolled", currentY > shrinkThreshold);
       lastScrollY = currentY;
     }
 
-    window.addEventListener("scroll", handleNavbarScroll, { passive: true });
-    handleNavbarScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+
+    profileBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const willOpen = !profileDropdown.classList.contains("is-open");
+      setProfileMenuOpen(willOpen);
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!profileMenuWrap.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    });
 
     searchInput.addEventListener("input", () => {
       const query = searchInput.value.trim().toLowerCase();
@@ -376,11 +536,37 @@
     });
 
     recordsList.addEventListener("click", (event) => {
-      const pinBtn = event.target.closest(".pin-btn");
-      if (!pinBtn) return;
+      const notesBtn = event.target.closest(".notes-btn");
+      if (!notesBtn) return;
 
-      const isPinned = pinBtn.classList.toggle("is-pinned");
-      pinBtn.setAttribute("aria-pressed", String(isPinned));
+      const card = notesBtn.closest(".flight-card");
+      if (!card) return;
+
+      openNotes(card, notesBtn);
+    });
+
+    notesTextarea.addEventListener("input", () => {
+      if (activeFlightId !== null) {
+        flightNotes[activeFlightId] = notesTextarea.value;
+      }
+    });
+
+    notesCloseBtn.addEventListener("click", closeNotes);
+
+    notesBackdrop.addEventListener("click", (event) => {
+      if (event.target === notesBackdrop) {
+        closeNotes();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!notesBackdrop.hidden) {
+        closeNotes();
+      } else if (profileDropdown.classList.contains("is-open")) {
+        setProfileMenuOpen(false);
+        profileBtn.focus();
+      }
     });
   </script>
 </body>
