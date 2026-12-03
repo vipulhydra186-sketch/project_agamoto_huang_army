@@ -88,12 +88,12 @@
 
       <!-- Right panel: Light gray background with login form -->
       <div class="card-right">
-        <form class="login-form" id="login-form" action="#" method="post">
+        <form class="login-form" id="login-form" action="#" method="get">
           <div class="field-group">
             <label for="username">Username/Email</label>
             <input
               type="text"
-              id="username"
+              id="lname"
               name="username"
               autocomplete="username"
               required
@@ -106,7 +106,7 @@
             <label for="password">Password</label>
             <input
               type="password"
-              id="password"
+              id="lpass"
               name="password"
               autocomplete="current-password"
               required
@@ -116,8 +116,9 @@
           </div>
 
           <div class="form-actions">
-            <button type="submit" class="login-btn">Take-off</button>
-            <a href="signup.html" class="signup-link">Sign-up</a>
+            <button type="submit" class="login-btn" id="lb1">Take-off</button>
+            <p id="lp1"></p>
+            <a href="Sign_up.html" class="signup-link">Sign-up</a>
           </div>
         </form>
       </div>
@@ -391,18 +392,6 @@
     </svg>
   </div>
 
-  <script>
-    const loginForm = document.getElementById("login-form");
-
-    loginForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-
-      if (!loginForm.reportValidity()) {
-        return;
-      }
-
-      window.location.href = "main.html";
-    });
-  </script>
+  <script src="f.js"></script>
 </body>
 </html>
