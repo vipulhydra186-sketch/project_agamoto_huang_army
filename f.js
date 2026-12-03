@@ -11,29 +11,33 @@ const lpass = document.getElementById('lpass')
 const lb1 = document.getElementById('lb1')
 const lp1 = document.getElementById('lp1')
 
-// rb1.addEventListener("click",()=>{
-//     fetch('http://localhost:5001/register',{
-//         method : 'POST',
-//         headers : {
-//             "Content-Type": "application/json"
-//         },
-//         body : JSON.stringify({
-//             username : rname.value,
-//             password : rpass.value,
-//             fullname : rfullname.value,
-//             dob : rdob.value,
-//             email : remail.value
-//         })
-//     })
-//     .then(response => response.json())
-//     .then(data => {
-//         console.log(data)
-//         rp1.textContent = data.message
+if(rb1){
+    rb1.addEventListener("click",()=>{
+     fetch('http://localhost:5001/register',{
+         method : 'POST',
+         headers : {
+             "Content-Type": "application/json"
+         },
+         body : JSON.stringify({
+             username : rname.value,
+             password : rpass.value,
+             fullname : rfullname.value,
+             dob : rdob.value,
+             email : remail.value
+         })
+     })
+     .then(response => response.json())
+     .then(data => {
+         console.log(data)
+         rp1.textContent = data.message
 
-//     })
-// })
+     })
+ })
+}
+ 
 
 const loginForm = document.querySelector('.login-form');
+if(loginForm){
 
 loginForm.addEventListener('submit', async (event) => {
 
@@ -59,9 +63,13 @@ loginForm.addEventListener('submit', async (event) => {
         console.log(data);
 
         if (response.ok && data.message === 'Login successful') {
+            sessionStorage.setItem('user', JSON.stringify(data.user));
+
+            window.location.href = 'profile.html';
 
             // Navigate ONLY after successful authentication
             window.location.href = 'main.html';
+
 
         } else {
 
@@ -77,3 +85,4 @@ loginForm.addEventListener('submit', async (event) => {
     }
 
 });
+}
