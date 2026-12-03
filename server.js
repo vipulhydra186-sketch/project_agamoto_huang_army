@@ -10,7 +10,7 @@ const mysql = require('mysql2/promise')
 const db = mysql.createPool({
     host : 'localhost',
     user : 'root',
-    password : 'vipulhydra',
+    
     database : 'user'
 })
 app.post('/register', async (req ,res) =>{
