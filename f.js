@@ -41,7 +41,7 @@ if(loginForm){
 
 loginForm.addEventListener('submit', async (event) => {
 
-    // Stop default HTML form submission
+    
     event.preventDefault();
 
     lp1.textContent = '';
@@ -67,7 +67,7 @@ loginForm.addEventListener('submit', async (event) => {
 
             window.location.href = 'profile.html';
 
-            // Navigate ONLY after successful authentication
+            
             window.location.href = 'main.html';
 
 
