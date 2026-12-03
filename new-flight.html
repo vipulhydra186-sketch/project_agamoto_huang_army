@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PiLOG — New Flight Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="new-flight.css" />
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="main.html" class="nav-brand">PiLOG</a>
+
+      <div class="nav-right">
+        <div class="search-box">
+          <svg
+            class="search-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.65" y2="16.65" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search aircraft, date, or tag..."
+            aria-label="Search flight records"
+          />
+        </div>
+
+        <div class="profile-menu-wrap" id="profile-menu-wrap">
+          <button
+            type="button"
+            class="profile-btn"
+            id="profile-btn"
+            aria-label="Pilot profile menu"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="profile-dropdown"
+            title="Pilot Profile"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="8.5" r="3.5" />
+              <path d="M5.5 19.5c1.3-3.2 3.7-4.8 6.5-4.8s5.2 1.6 6.5 4.8" />
+            </svg>
+          </button>
+
+          <nav class="profile-dropdown" id="profile-dropdown" role="menu" aria-label="Account menu">
+            <a href="settings.html?tab=profile" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4.5 20c1.4-3.6 4.1-5.5 7.5-5.5s6.1 1.9 7.5 5.5" />
+              </svg>
+              <span>Profile</span>
+            </a>
+
+            <a href="settings.html?tab=settings" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Settings</span>
+            </a>
+
+            <a href="Login_Page.html" class="profile-menu-item" role="menuitem">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Sign Out</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-sheet">
+    <div class="creation-stage" id="creation-stage">
+      <section class="fmc-shell" id="fmc-section" aria-label="Create new flight card">
+        <div class="fmc-screen">
+          <div class="fmc-top-bar">
+            <span class="fmc-sys-id">FMC // NEW FLIGHT CARD</span>
+            <span class="fmc-status-code" id="fmc-status-code">DRAFT MODE</span>
+          </div>
+
+          <div class="fmc-header">
+            <div class="fmc-identity">
+              <input
+                type="text"
+                id="plane-name"
+                class="fmc-name-input"
+                placeholder="Enter Plane Name"
+                aria-label="Plane name"
+                autocomplete="off"
+              />
+
+              <div class="title-photo-row">
+                <label for="title-photo-input" class="title-photo-trigger" id="title-photo-trigger">
+                  Choose title photo
+                </label>
+                <input
+                  type="file"
+                  id="title-photo-input"
+                  accept="image/*"
+                  hidden
+                />
+                <span class="title-photo-name" id="title-photo-name"></span>
+                <button type="button" class="title-photo-clear" id="title-photo-clear" hidden>Remove</button>
+              </div>
+
+              <div class="title-photo-preview" id="title-photo-preview" hidden>
+                <img src="" alt="Selected title photo" id="title-photo-img" />
+              </div>
+
+              <div class="fmc-telemetry">
+                <label class="fmc-metric" for="flight-hours">
+                  <span class="fmc-label">Flight Hours -</span>
+                  <input
+                    type="text"
+                    id="flight-hours"
+                    class="fmc-inline-input"
+                    placeholder="00:00:00"
+                    maxlength="8"
+                    autocomplete="off"
+                  />
+                </label>
+
+                <label class="fmc-metric" for="last-flight">
+                  <span class="fmc-label">Last Flight  -</span>
+                  <input
+                    type="text"
+                    id="last-flight"
+                    class="fmc-inline-input"
+                    placeholder="dd/mm/yyyy"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="off"
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div class="fmc-tags-panel">
+              <button type="button" class="tags-toggle-btn" id="tags-toggle-btn">Tags</button>
+              <div class="fmc-tags-row" id="fmc-tags-row"></div>
+              <form class="tag-editor" id="tag-editor" hidden>
+                <input
+                  type="text"
+                  id="new-tag-input"
+                  class="fmc-input tag-input"
+                  placeholder="NEW TAG..."
+                  maxlength="18"
+                  aria-label="New tag name"
+                />
+                <button type="submit" class="fmc-mini-btn">ADD</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="fmc-logs-section" id="fmc-logs-section" hidden>
+            <h2 class="fmc-logs-heading">Logs -</h2>
+            <ul class="fmc-log-list" id="fmc-log-list"></ul>
+          </div>
+
+          <form class="entry-form" id="entry-form" hidden>
+            <div class="entry-form-grid">
+              <select id="entry-type" class="fmc-input" aria-label="Log entry type">
+                <option value="flight">Flight</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="issue">Flight Issue</option>
+              </select>
+              <input
+                type="text"
+                id="entry-date"
+                class="fmc-input"
+                placeholder="dd/mm/yyyy"
+                maxlength="10"
+                inputmode="numeric"
+                aria-label="Entry date"
+              />
+              <input
+                type="text"
+                id="entry-duration"
+                class="fmc-input"
+                placeholder="Duration (HH:MM:SS)"
+                maxlength="8"
+                aria-label="Flight duration"
+              />
+            </div>
+
+            <div class="entry-photo-picker">
+              <label for="entry-photos" class="fmc-upload-btn">+ ATTACH PHOTOS</label>
+              <input
+                type="file"
+                id="entry-photos"
+                accept="image/*"
+                multiple
+                hidden
+              />
+              <span class="upload-status" id="upload-status">No photos selected</span>
+            </div>
+
+            <div class="pending-photos-preview" id="pending-photos-preview" hidden></div>
+
+            <div class="entry-form-bottom">
+              <input
+                type="text"
+                id="entry-note"
+                class="fmc-input entry-note-input"
+                placeholder="ENTER LOG DESCRIPTION..."
+                required
+                aria-label="Log description"
+              />
+              <button type="submit" class="fmc-mini-btn">SAVE</button>
+              <button type="button" class="fmc-mini-btn secondary" id="cancel-entry-btn">CANCEL</button>
+            </div>
+          </form>
+
+          <div class="save-banner" id="save-banner" hidden role="status" aria-live="polite">
+            <span class="save-banner-text" id="save-banner-text"></span>
+            <div class="save-banner-actions">
+              <a href="main.html" class="fmc-mini-btn save-banner-link">VIEW RECORDS</a>
+              <button type="button" class="fmc-mini-btn secondary" id="new-card-reset">NEW CARD</button>
+            </div>
+          </div>
+
+          <div class="fmc-footer">
+            <a href="main.html" class="fmc-back-link">&lt; RETURN TO RECORDS</a>
+            <div class="fmc-footer-actions">
+              <button type="button" class="fmc-action-btn" id="add-log-btn">Add Log Entry</button>
+              <button type="button" class="fmc-action-btn save-card-btn" id="save-card-btn">SAVE Flight Card</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="search-results-section" id="search-results-section" hidden aria-label="Matching flight records">
+        <div class="search-results-header">
+          <h2 class="search-results-title">Matching Flights</h2>
+          <button type="button" class="clear-search-btn" id="clear-search-btn">Back to Editor</button>
+        </div>
+        <div class="records-list" id="search-results-list"></div>
+        <p class="empty-state" id="empty-state" hidden>No matching flight records found.</p>
+      </section>
+    </div>
+  </main>
+
+  <div class="photo-lightbox" id="photo-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo preview">
+    <div class="lightbox-inner">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo preview">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script>
+    const existingFlights = [
+      {
+        id: "skyhawk-trainer",
+        name: "SkyHawk Trainer",
+        date: "14/11/2026",
+        flightTime: "00:24:15",
+        hasPhoto: true,
+        tags: ["PLANE 1", "Light"]
+      },
+      {
+        id: "falcon-foamie",
+        name: "Falcon Foamie Mk II",
+        date: "02/11/2026",
+        flightTime: "00:18:40",
+        hasPhoto: false,
+        tags: ["PLANE 1", "Light"]
+      },
+      {
+        id: "balsa-cub",
+        name: "Balsa Cub 1200",
+        date: "24/10/2026",
+        flightTime: "00:31:05",
+        hasPhoto: true,
+        tags: ["PLANE 2", "Electric"]
+      },
+      {
+        id: "delta-wing",
+        name: "Delta Wing X1",
+        date: "11/10/2026",
+        flightTime: "00:14:50",
+        hasPhoto: false,
+        tags: ["PLANE 3", "Test"]
+      }
+    ];
+
+    const draft = {
+      name: "",
+      titlePhoto: null,
+      flightTime: "",
+      lastFlight: "",
+      tags: [],
+      logs: []
+    };
+
+    let pendingPhotos = [];
+
+    const navbar = document.getElementById("navbar");
+    const searchInput = document.getElementById("search-input");
+    const creationStage = document.getElementById("creation-stage");
+    const searchResultsSection = document.getElementById("search-results-section");
+    const searchResultsList = document.getElementById("search-results-list");
+    const emptyState = document.getElementById("empty-state");
+    const clearSearchBtn = document.getElementById("clear-search-btn");
+
+    const fmcStatusCode = document.getElementById("fmc-status-code");
+    const planeNameInput = document.getElementById("plane-name");
+    const titlePhotoInput = document.getElementById("title-photo-input");
+    const titlePhotoName = document.getElementById("title-photo-name");
+    const titlePhotoClear = document.getElementById("title-photo-clear");
+    const titlePhotoPreview = document.getElementById("title-photo-preview");
+    const titlePhotoImg = document.getElementById("title-photo-img");
+    const flightHoursInput = document.getElementById("flight-hours");
+    const lastFlightInput = document.getElementById("last-flight");
+
+    const tagsToggleBtn = document.getElementById("tags-toggle-btn");
+    const fmcTagsRow = document.getElementById("fmc-tags-row");
+    const tagEditor = document.getElementById("tag-editor");
+    const newTagInput = document.getElementById("new-tag-input");
+
+    const fmcLogsSection = document.getElementById("fmc-logs-section");
+    const fmcLogList = document.getElementById("fmc-log-list");
+
+    const addLogBtn = document.getElementById("add-log-btn");
+    const saveCardBtn = document.getElementById("save-card-btn");
+    const entryForm = document.getElementById("entry-form");
+    const entryType = document.getElementById("entry-type");
+    const entryDate = document.getElementById("entry-date");
+    const entryDuration = document.getElementById("entry-duration");
+    const entryPhotosInput = document.getElementById("entry-photos");
+    const uploadStatus = document.getElementById("upload-status");
+    const pendingPhotosPreview = document.getElementById("pending-photos-preview");
+    const entryNote = document.getElementById("entry-note");
+    const cancelEntryBtn = document.getElementById("cancel-entry-btn");
+
+    const saveBanner = document.getElementById("save-banner");
+    const saveBannerText = document.getElementById("save-banner-text");
+    const newCardResetBtn = document.getElementById("new-card-reset");
+
+    const photoLightbox = document.getElementById("photo-lightbox");
+    const lightboxClose = document.getElementById("lightbox-close");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+
+    function formatDateInput(inputEl) {
+      const digits = inputEl.value.replace(/\D/g, "").slice(0, 8);
+      let formatted = digits;
+
+      if (digits.length > 4) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      } else if (digits.length > 2) {
+        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      }
+
+      if (inputEl.value !== formatted) {
+        inputEl.value = formatted;
+      }
+    }
+
+    function toSeconds(hms) {
+      const m = String(hms || "").match(/^(\d+):(\d{1,2}):(\d{1,2})$/);
+      if (!m) return 0;
+      return Number(m[1]) * 3600 + Number(m[2]) * 60 + Number(m[3]);
+    }
+
+    function fromSeconds(total) {
+      const hrs = Math.floor(total / 3600);
+      const mins = Math.floor((total % 3600) / 60);
+      const secs = total % 60;
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(hrs)}:${pad(mins)}:${pad(secs)}`;
+    }
+
+    function openLightbox(src, caption) {
+      lightboxImg.src = src;
+      lightboxImg.alt = caption;
+      lightboxCaption.textContent = caption;
+      photoLightbox.hidden = false;
+    }
+
+    function closeLightbox() {
+      photoLightbox.hidden = true;
+      lightboxImg.src = "";
+    }
+
+    function renderTags() {
+      fmcTagsRow.innerHTML = "";
+      draft.tags.forEach((tag, index) => {
+        const chip = document.createElement("span");
+        chip.className = "tag-chip";
+        chip.textContent = tag;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "tag-remove-btn";
+        removeBtn.textContent = "×";
+        removeBtn.setAttribute("aria-label", `Remove ${tag}`);
+        removeBtn.addEventListener("click", () => {
+          draft.tags.splice(index, 1);
+          renderTags();
+        });
+
+        chip.appendChild(removeBtn);
+        fmcTagsRow.appendChild(chip);
+      });
+    }
+
+    function renderLogs() {
+      fmcLogList.innerHTML = "";
+      fmcLogsSection.hidden = draft.logs.length === 0;
+
+      draft.logs.forEach((entry, index) => {
+        const li = document.createElement("li");
+        li.className = "fmc-log-item";
+
+        const dot = document.createElement("span");
+        dot.className = `log-dot dot-${entry.type}`;
+        dot.setAttribute("aria-hidden", "true");
+
+        const body = document.createElement("div");
+        body.className = "log-entry-body";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "log-text-wrap";
+
+        const mainText = document.createElement("span");
+        mainText.className = "log-text";
+        mainText.textContent = `${entry.label} - ${entry.text}`;
+        textWrap.appendChild(mainText);
+
+        const rightControls = document.createElement("div");
+        rightControls.className = "log-meta-controls";
+
+        if (entry.date) {
+          const dateBadge = document.createElement("span");
+          dateBadge.className = "log-date";
+          dateBadge.textContent = `[${entry.date}]`;
+          rightControls.appendChild(dateBadge);
+        }
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "log-remove-btn";
+        removeBtn.textContent = "×";
+        removeBtn.setAttribute("aria-label", "Remove log entry");
+        removeBtn.addEventListener("click", () => {
+          draft.logs.splice(index, 1);
+          renderLogs();
+        });
+        rightControls.appendChild(removeBtn);
+
+        textWrap.appendChild(rightControls);
+        body.appendChild(textWrap);
+
+        if (entry.photos && entry.photos.length > 0) {
+          const thumbStrip = document.createElement("div");
+          thumbStrip.className = "log-thumbs";
+
+          entry.photos.forEach((photo) => {
+            const thumbBtn = document.createElement("button");
+            thumbBtn.type = "button";
+            thumbBtn.className = "log-thumb-btn";
+            const captionText = `${entry.label} - ${entry.text}${entry.date ? ` [${entry.date}]` : ""}`;
+
+            const img = document.createElement("img");
+            img.src = photo.src;
+            img.alt = photo.name || captionText;
+            thumbBtn.appendChild(img);
+            thumbBtn.addEventListener("click", () => openLightbox(photo.src, captionText));
+            thumbStrip.appendChild(thumbBtn);
+          });
+
+          body.appendChild(thumbStrip);
+        }
+
+        li.appendChild(dot);
+        li.appendChild(body);
+        fmcLogList.appendChild(li);
+      });
+    }
+
+    function renderPendingPhotos() {
+      pendingPhotosPreview.innerHTML = "";
+
+      if (pendingPhotos.length === 0) {
+        pendingPhotosPreview.hidden = true;
+        uploadStatus.textContent = "No photos selected";
+        return;
+      }
+
+      pendingPhotosPreview.hidden = false;
+      uploadStatus.textContent = `${pendingPhotos.length} photo${pendingPhotos.length > 1 ? "s" : ""} attached`;
+
+      pendingPhotos.forEach((photo, index) => {
+        const wrap = document.createElement("div");
+        wrap.className = "pending-thumb";
+
+        const img = document.createElement("img");
+        img.src = photo.src;
+        img.alt = photo.name;
+
+        const removeBtn = document.createElement("button");
+        removeBtn.type = "button";
+        removeBtn.className = "pending-remove-btn";
+        removeBtn.textContent = "×";
+        removeBtn.setAttribute("aria-label", `Remove ${photo.name}`);
+        removeBtn.addEventListener("click", () => {
+          pendingPhotos.splice(index, 1);
+          renderPendingPhotos();
+        });
+
+        wrap.appendChild(img);
+        wrap.appendChild(removeBtn);
+        pendingPhotosPreview.appendChild(wrap);
+      });
+    }
+
+    function createFlightCard(flight) {
+      const article = document.createElement("article");
+      article.className = flight.hasPhoto ? "flight-card has-photo" : "flight-card";
+
+      const photoMarkup = flight.hasPhoto
+        ? `
+          <div class="card-photo">
+            <p class="photo-placeholder">Space for photos of any uploaded to project</p>
+          </div>
+          <div class="card-divider" aria-hidden="true"></div>
+        `
+        : "";
+
+      const tagsMarkup = flight.tags
+        .map((t) => `<span class="tag-chip">${t}</span>`)
+        .join("");
+
+      article.innerHTML = `
+        ${photoMarkup}
+        <div class="card-content">
+          <div class="card-details">
+            <h2 class="aircraft-title">Flight Aircraft: ${flight.name}</h2>
+            <p class="flight-meta">Date: ${flight.date}</p>
+            <p class="flight-meta">Flight Time: ${flight.flightTime}</p>
+          </div>
+
+          <div class="card-footer">
+            <div class="tags-block">
+              <span class="tags-label">Tags</span>
+              <div class="tags-row">${tagsMarkup}</div>
+            </div>
+
+            <a href="logbook.html?flight=${encodeURIComponent(flight.id)}" class="logbook-btn">View Logbook</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="pin-btn"
+          aria-label="Pin flight record"
+          aria-pressed="false"
+          title="Pin record"
+        >
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path
+              d="M11 8.5L6.5 22L15 24.5"
+              stroke="#ffffff"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <rect
+              x="12"
+              y="10.5"
+              width="12"
+              height="14.5"
+              rx="1.5"
+              fill="#353535"
+              stroke="#ffffff"
+              stroke-width="1.6"
+            />
+            <path
+              d="M21.2 5.5L25.5 9.2L24.2 10.6L22.5 9.6L19.8 12.6L20.4 14.3L19.1 15.5L16.3 13L13.5 16.2L15.8 12.6L13.6 10.7L14.9 9.4L16.6 10L19.3 7L18.4 5.5L21.2 5.5Z"
+              fill="#ffffff"
+            />
+          </svg>
+        </button>
+      `;
+
+      return article;
+    }
+
+    function renderSearchResults(query) {
+      const cleaned = query.trim().toLowerCase();
+
+      if (!cleaned) {
+        searchResultsSection.hidden = true;
+        creationStage.classList.remove("is-searching");
+        return;
+      }
+
+      creationStage.classList.add("is-searching");
+      searchResultsSection.hidden = false;
+      searchResultsList.innerHTML = "";
+
+      const matches = existingFlights.filter((flight) => {
+        const haystack = `${flight.name} ${flight.date} ${flight.flightTime} ${flight.tags.join(" ")}`.toLowerCase();
+        return haystack.includes(cleaned);
+      });
+
+      matches.forEach((flight) => {
+        searchResultsList.appendChild(createFlightCard(flight));
+      });
+
+      emptyState.hidden = matches.length > 0;
+    }
+
+    planeNameInput.addEventListener("input", () => {
+      planeNameInput.classList.remove("is-invalid");
+      draft.name = planeNameInput.value.trim();
+      saveBanner.hidden = true;
+      fmcStatusCode.textContent = "DRAFT MODE";
+    });
+
+    titlePhotoInput.addEventListener("change", () => {
+      const file = titlePhotoInput.files && titlePhotoInput.files[0];
+      if (!file || !file.type.startsWith("image/")) return;
+
+      const src = URL.createObjectURL(file);
+      draft.titlePhoto = { src, name: file.name };
+      titlePhotoImg.src = src;
+      titlePhotoName.textContent = file.name;
+      titlePhotoPreview.hidden = false;
+      titlePhotoClear.hidden = false;
+      titlePhotoInput.value = "";
+    });
+
+    titlePhotoImg.addEventListener("click", () => {
+      if (draft.titlePhoto) {
+        openLightbox(draft.titlePhoto.src, `${planeNameInput.value.trim() || "New Aircraft"} — Title Photo`);
+      }
+    });
+
+    titlePhotoClear.addEventListener("click", () => {
+      draft.titlePhoto = null;
+      titlePhotoImg.src = "";
+      titlePhotoName.textContent = "";
+      titlePhotoPreview.hidden = true;
+      titlePhotoClear.hidden = true;
+    });
+
+    lastFlightInput.addEventListener("input", () => {
+      formatDateInput(lastFlightInput);
+      draft.lastFlight = lastFlightInput.value;
+    });
+
+    entryDate.addEventListener("input", () => {
+      formatDateInput(entryDate);
+    });
+
+    tagsToggleBtn.addEventListener("click", () => {
+      tagEditor.hidden = !tagEditor.hidden;
+      if (!tagEditor.hidden) newTagInput.focus();
+    });
+
+    tagEditor.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const tag = newTagInput.value.trim();
+      if (!tag) return;
+
+      if (!draft.tags.includes(tag)) {
+        draft.tags.push(tag);
+        renderTags();
+      }
+      newTagInput.value = "";
+    });
+
+    entryPhotosInput.addEventListener("change", () => {
+      const files = Array.from(entryPhotosInput.files || []);
+      files.forEach((file) => {
+        if (!file.type.startsWith("image/")) return;
+        pendingPhotos.push({
+          src: URL.createObjectURL(file),
+          name: file.name
+        });
+      });
+      entryPhotosInput.value = "";
+      renderPendingPhotos();
+    });
+
+    addLogBtn.addEventListener("click", () => {
+      entryForm.hidden = !entryForm.hidden;
+      if (!entryForm.hidden) {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, "0");
+        const mm = String(now.getMonth() + 1).padStart(2, "0");
+        entryDate.value = `${dd}/${mm}/${now.getFullYear()}`;
+        entryNote.focus();
+      }
+    });
+
+    cancelEntryBtn.addEventListener("click", () => {
+      entryForm.hidden = true;
+      entryForm.reset();
+      pendingPhotos = [];
+      renderPendingPhotos();
+    });
+
+    entryForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const note = entryNote.value.trim();
+      if (!note) return;
+
+      const type = entryType.value;
+      const labelMap = {
+        flight: "Flight",
+        maintenance: "Maintenance",
+        issue: "Flight Issue"
+      };
+      const label = labelMap[type] || "Flight";
+      const dateStr = entryDate.value.trim();
+      const durationStr = entryDuration.value.trim();
+
+      draft.logs.unshift({
+        type,
+        label,
+        text: note,
+        date: dateStr,
+        photos: [...pendingPhotos]
+      });
+
+      if (type !== "maintenance" && dateStr && !lastFlightInput.value.trim()) {
+        lastFlightInput.value = dateStr;
+        draft.lastFlight = dateStr;
+      }
+
+      const addedSeconds = toSeconds(durationStr);
+      if (addedSeconds > 0) {
+        const currentSeconds = toSeconds(flightHoursInput.value.trim());
+        flightHoursInput.value = fromSeconds(currentSeconds + addedSeconds);
+        draft.flightTime = flightHoursInput.value;
+      }
+
+      pendingPhotos = [];
+      renderPendingPhotos();
+      renderLogs();
+      entryForm.reset();
+      entryForm.hidden = true;
+    });
+
+    saveCardBtn.addEventListener("click", () => {
+      const planeName = planeNameInput.value.trim();
+
+      if (!planeName) {
+        planeNameInput.classList.add("is-invalid");
+        planeNameInput.focus();
+        fmcStatusCode.textContent = "ERR // ENTER PLANE NAME";
+        return;
+      }
+
+      draft.name = planeName;
+      draft.flightTime = flightHoursInput.value.trim() || "00:00:00";
+      draft.lastFlight = lastFlightInput.value.trim() || "--/--/----";
+
+      fmcStatusCode.textContent = "CARD SAVED";
+      saveBannerText.textContent = `FLIGHT CARD "${draft.name.toUpperCase()}" SAVED (${draft.logs.length} LOG${draft.logs.length === 1 ? "" : "S"})`;
+      saveBanner.hidden = false;
+    });
+
+    newCardResetBtn.addEventListener("click", () => {
+      draft.name = "";
+      draft.titlePhoto = null;
+      draft.flightTime = "";
+      draft.lastFlight = "";
+      draft.tags = [];
+      draft.logs = [];
+      pendingPhotos = [];
+
+      planeNameInput.value = "";
+      flightHoursInput.value = "";
+      lastFlightInput.value = "";
+      titlePhotoImg.src = "";
+      titlePhotoName.textContent = "";
+      titlePhotoPreview.hidden = true;
+      titlePhotoClear.hidden = true;
+      tagEditor.hidden = true;
+      entryForm.hidden = true;
+      entryForm.reset();
+      saveBanner.hidden = true;
+      fmcStatusCode.textContent = "DRAFT MODE";
+
+      renderTags();
+      renderLogs();
+      renderPendingPhotos();
+      planeNameInput.focus();
+    });
+
+    searchInput.addEventListener("input", () => {
+      renderSearchResults(searchInput.value);
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      renderSearchResults("");
+    });
+
+    searchResultsList.addEventListener("click", (event) => {
+      const pinBtn = event.target.closest(".pin-btn");
+      if (!pinBtn) return;
+
+      const isPinned = pinBtn.classList.toggle("is-pinned");
+      pinBtn.setAttribute("aria-pressed", String(isPinned));
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    photoLightbox.addEventListener("click", (event) => {
+      if (event.target === photoLightbox) closeLightbox();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!photoLightbox.hidden) {
+        closeLightbox();
+      } else if (!searchResultsSection.hidden) {
+        searchInput.value = "";
+        renderSearchResults("");
+      }
+    });
+
+    let lastScrollY = window.scrollY;
+    const shrinkThreshold = 24;
+
+    function handleNavbarScroll() {
+      const currentY = window.scrollY;
+
+      if (currentY <= shrinkThreshold) {
+        navbar.classList.remove("is-scrolled");
+      } else if (currentY > lastScrollY) {
+        navbar.classList.add("is-scrolled");
+      } else if (currentY < lastScrollY - 8) {
+        navbar.classList.remove("is-scrolled");
+      }
+
+      lastScrollY = currentY;
+    }
+
+    window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+    handleNavbarScroll();
+
+    const profileMenuWrap = document.getElementById("profile-menu-wrap");
+    const profileBtn = document.getElementById("profile-btn");
+    const profileDropdown = document.getElementById("profile-dropdown");
+
+    function setProfileMenuOpen(isOpen) {
+      profileDropdown.classList.toggle("is-open", isOpen);
+      profileBtn.classList.toggle("is-active", isOpen);
+      profileBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    profileBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setProfileMenuOpen(!profileDropdown.classList.contains("is-open"));
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!profileMenuWrap.contains(event.target)) {
+        setProfileMenuOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && profileDropdown.classList.contains("is-open")) {
+        setProfileMenuOpen(false);
+        profileBtn.focus();
+      }
+    });
+  </script>
+</body>
+</html>
