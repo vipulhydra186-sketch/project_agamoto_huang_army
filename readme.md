@@ -29,6 +29,19 @@ PROJECT AGAMOTTO – HUANG ARMY - WEB-E2
    | Visualization & Export Utilities | jsPDF and Recharts |
    | Client-Side Persistence | localStorage |
 
-4. Set-up and Instructions
-5. Time Stone Twist
-6. Known Limitations and Future Improvements
+4. Time Stone Twist
+   Add a new entry type: a checklist with tick boxes (e.g. battery charged, propellers checked, controls 
+tested). A Flight Logs entry can be linked to a checklist, and must show a warning if any item on it 
+was not ticked
+
+5. Known Limitations and Future Improvements
+   Limitations -
+   PDF Export integration not completed
+   Dark Mode integration across all pages not completed
+   Log integration with backend is not completed
+
+   Future Improvements -
+   Cohesive Dark Mode
+   Proper integration with back-end
+
+   
