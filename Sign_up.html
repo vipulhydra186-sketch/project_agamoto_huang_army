@@ -385,7 +385,7 @@
       </g>
     </svg>
   </div>
-  <script src="f.js"></script>
+  
   <script>
     const dobInput = document.getElementById("dob");
     const passwordInput = document.getElementById("password");
@@ -393,32 +393,7 @@
     const passwordHint = document.getElementById("password-hint");
     const sixDigitPattern = /^\d{6}$/;
 
-    function validateDob() {
-      const digits = dobInput.value.replace(/\D/g, "").slice(0, 8);
-      let formatted = digits;
-
-      if (digits.length > 4) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
-      } else if (digits.length > 2) {
-        formatted = `${digits.slice(0, 2)}/${digits.slice(2)}`;
-      }
-
-      if (dobInput.value !== formatted) {
-        dobInput.value = formatted;
-      }
-
-      if (digits.length < 8) {
-        dobInput.setCustomValidity("Enter date in dd/mm/yyyy format.");
-        return;
-      }
-
-      const day = Number(digits.slice(0, 2));
-      const month = Number(digits.slice(2, 4));
-      const year = Number(digits.slice(4, 8));
-      const parsedDate = new Date(year, month - 1, day);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-    }
+    
     
     function validatePasswords() {
       const pass = passwordInput.value;
